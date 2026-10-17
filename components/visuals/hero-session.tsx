@@ -59,7 +59,7 @@ export function HeroSession() {
             />
           ))}
         </div>
-        <p className="seq mt-6 text-lime" style={at(5.4)}>
+        <p className="seq mt-6 text-mint" style={at(5.4)}>
           ✓ 12 tests passed
         </p>
         <p className="seq mt-6 max-w-[58ch] text-strong" style={at(5.8)}>
@@ -67,8 +67,8 @@ export function HeroSession() {
           exchange rate. Rounding now happens once, after conversion.
         </p>
         <p className="seq mt-6 flex gap-[1ch]" style={at(6.4)}>
-          <span className="text-mute">❯</span>
-          <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-mute" />
+          <span className="text-mint">❯</span>
+          <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-mint" />
         </p>
       </Window>
 

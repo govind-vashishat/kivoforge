@@ -40,9 +40,9 @@ export function Window({
     >
       <div className="relative flex h-10 items-center border-b border-border px-4">
         <div className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#2c2e33]" />
-          <span className="size-2.5 rounded-full bg-[#2c2e33]" />
-          <span className="size-2.5 rounded-full bg-[#2c2e33]" />
+          <span className="size-2.5 rounded-full bg-dot" />
+          <span className="size-2.5 rounded-full bg-dot" />
+          <span className="size-2.5 rounded-full bg-dot" />
         </div>
         <p className="absolute inset-x-0 text-center font-mono text-xs text-mute">
           {title}
@@ -66,13 +66,13 @@ export function Prompt({
 }) {
   return (
     <p className={cn("flex gap-[1ch] text-foreground", className)} style={style}>
-      <span className="text-mute">❯</span>
+      <span className="text-mint">❯</span>
       <span>{children}</span>
     </p>
   );
 }
 
-/** One tool call. The dot is lime while running and grey when done. */
+/** One tool call. The dot is mint when done and mint-deep while still running, as in the CLI. */
 export function ToolLine({
   name,
   arg,
@@ -94,7 +94,7 @@ export function ToolLine({
         style={style}
         className={cn(
           "size-1.5 shrink-0 rounded-full",
-          running ? "bg-lime motion-safe:animate-pulse" : "bg-faint",
+          running ? "bg-mint-deep motion-safe:animate-pulse" : "bg-mint",
           dotClassName,
         )}
       />

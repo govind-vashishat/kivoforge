@@ -33,9 +33,9 @@ export function EvalsVisual() {
               <span>
                 <Badge
                   variant="outline"
-                  className="gap-1.5 border-lime/25 bg-lime/10 text-lime"
+                  className="gap-1.5 border-mint/25 bg-mint/10 text-mint"
                 >
-                  <span className="size-1.5 rounded-full bg-lime" />
+                  <span className="size-1.5 rounded-full bg-mint" />
                   pass
                 </Badge>
               </span>

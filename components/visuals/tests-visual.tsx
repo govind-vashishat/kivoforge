@@ -51,7 +51,7 @@ export function TestsVisual() {
           <Result pass>rounds once, after conversion</Result>
           <Result pass>converts every amount in a list</Result>
           <Summary pass={12} fail={0} />
-          <p className="mt-6 text-lime">✓ 12 tests passed</p>
+          <p className="mt-6 text-mint">✓ 12 tests passed</p>
         </div>
       </Window>
     </Visual>

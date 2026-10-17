@@ -32,13 +32,13 @@ export function SiteNav() {
       className={cn(
         "sticky top-0 z-40 border-b transition-colors duration-200",
         scrolled
-          ? "border-border bg-background/75 backdrop-blur-md"
+          ? "border-border bg-background/85 backdrop-blur-sm"
           : "border-transparent",
       )}
     >
       <Container className="flex h-14 items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2" aria-label="Kivo, home">
-          <Logo size={22} strokeWidth={6} />
+          <Logo size={20} />
           <span className="text-[15px] font-medium text-foreground">Kivo</span>
         </a>
         <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-6">

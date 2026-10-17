@@ -35,8 +35,8 @@ export type DiffLine = {
 
 const rowTone = {
   ctx: "",
-  add: "bg-add/12",
-  del: "bg-del/12",
+  add: "bg-add-bg",
+  del: "bg-del-bg",
 };
 const signTone = {
   ctx: "text-faint",

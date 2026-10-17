@@ -12,9 +12,15 @@ export function Container({ className, ...props }: React.ComponentProps<"div">) 
   );
 }
 
-export function InstallActions({ className }: { className?: string }) {
+export function InstallActions({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   return (
-    <div className={className}>
+    <div className={className} style={style}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
         <CopyInstall />
         <a href={site.repo} className={buttonVariants({ size: "lg" })}>
@@ -41,7 +47,7 @@ export function FeatureSection({
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="py-14 sm:py-20">
       <Container>
-        <div className="grid gap-5 lg:grid-cols-2 lg:gap-16">
+        <div data-reveal className="grid gap-5 lg:grid-cols-2 lg:gap-16">
           <h2
             id={`${id}-title`}
             className="text-[1.75rem] leading-[1.1] font-medium tracking-[-0.025em] text-balance text-foreground sm:text-4xl lg:text-[2.75rem]"
@@ -52,13 +58,19 @@ export function FeatureSection({
             <p className="max-w-[48ch] text-[17px] leading-relaxed">{description}</p>
             <a
               href={site.docs}
-              className="mt-5 inline-block text-[15px] text-strong transition-colors hover:text-foreground"
+              className="mt-5 inline-block text-[15px] text-mint transition-colors hover:text-mint-deep"
             >
               Learn more <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
-        <div className="mt-10 sm:mt-14">{children}</div>
+        <div
+          data-reveal
+          style={{ "--d": "0.12s" } as React.CSSProperties}
+          className="mt-10 sm:mt-14"
+        >
+          {children}
+        </div>
       </Container>
     </section>
   );

@@ -34,50 +34,73 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Greyscale, by role */
+  /* Ink + Mint (matches the CLI theme in kivo/src/cli/ui/theme.ts) */
   --color-white: #f5f6f7;
-  --color-panel: #0f1011;
-  --color-raised: #141517;
-  --color-hover: #1a1b1e;
-  --color-strong: #d0d3d8;
-  --color-mute: #8a8f98;
+  --color-strong: var(--strong);
+  --color-mute: var(--mute);
   --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-key: var(--key);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-dot: var(--dot);
 
-  /* Colour, used only inside product visuals */
-  --color-lime: var(--lime);
-  --color-add: var(--diff-add);
-  --color-del: var(--diff-remove);
+  --color-mint: var(--mint);
+  --color-mint-deep: var(--mint-deep);
+  --color-add: var(--add);
+  --color-del: var(--del);
+  --color-add-bg: var(--add-bg);
+  --color-del-bg: var(--del-bg);
 }
 
 /* Dark only. */
 :root {
   color-scheme: dark;
-  --background: #08090a;
+  /* base */
+  --background: #000000;
   --foreground: #f5f6f7;
-  --card: #0f1011;
-  --card-foreground: #f5f6f7;
-  --popover: #141517;
-  --popover-foreground: #f5f6f7;
-  --primary: #f5f6f7;
-  --primary-foreground: #08090a;
-  --secondary: #141517;
-  --secondary-foreground: #d0d3d8;
-  --muted: #141517;
-  --muted-foreground: #8a8f98;
-  /* shadcn's "accent" is a hover colour, not the lime. */
-  --accent: #1a1b1e;
-  --accent-foreground: #f5f6f7;
-  --destructive: #eb5757;
-  --border: #23252a;
-  --input: #23252a;
-  --ring: #a8aeb8;
-  --radius: 0.75rem;
-
+  --strong: #d0d3d8;
+  --mute: #8a8f98;
   --faint: #5c6068;
-  /* Status only: running, in progress, pass. */
-  --lime: #c6f432;
-  --diff-add: #4cb782;
-  --diff-remove: #eb5757;
+  --rule: #1e2321;
+  --key: #2a2e2c;
+  /* Neutral editor greys for panels and product visuals (no green tint). */
+  --panel: #0f1011;
+  --raised: #141517;
+  --hover: #1a1b1e;
+  --line: #23252a;
+  --dot: #2c2e33;
+
+  /* accent: the one accent for links, CTAs and highlights */
+  --mint: #4fe3b0;
+  --mint-deep: #2a8f72;
+
+  /* status (diffs, test results) */
+  --add: #4cb782;
+  --del: #eb5757;
+  --add-bg: #16241f;
+  --del-bg: #291819;
+
+  /* shadcn roles */
+  --card: var(--panel);
+  --card-foreground: var(--foreground);
+  --popover: var(--raised);
+  --popover-foreground: var(--foreground);
+  --primary: var(--mint);
+  --primary-foreground: var(--background); /* ink on mint, never white */
+  --secondary: var(--key);
+  --secondary-foreground: var(--strong);
+  --muted: var(--raised);
+  --muted-foreground: var(--mute);
+  /* shadcn's "accent" is a hover colour, not the mint. */
+  --accent: var(--hover);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--del);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--mint);
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -93,7 +116,7 @@
     @apply bg-background text-mute;
   }
   ::selection {
-    background: #2e3138;
+    background: var(--key);
     color: #f5f6f7;
   }
   a,
@@ -134,7 +157,7 @@
   }
 }
 
-/* Hero session: lines appear in order; a tool's dot is lime while it runs. */
+/* Hero session: lines appear in order; a tool's dot is mint-deep while it runs, then mint. */
 @keyframes seq-in {
   from {
     opacity: 0;
@@ -148,12 +171,42 @@
 @keyframes seq-dot {
   0%,
   99.9% {
-    background-color: var(--lime);
+    background-color: var(--mint-deep);
   }
   100% {
-    background-color: var(--faint);
+    background-color: var(--mint);
   }
 }
+/* Subtle fade-ins: hero content on load (CSS only), everything else once as it scrolls into view. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both;
+  }
+  /* Hidden only when JS is running (html.js is set before paint), so no-JS visitors see everything.
+     RevealObserver adds data-shown once; opacity and transform are compositor-only. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s ease-out var(--d, 0s),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+  }
+  .js [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .seq {
     animation: seq-in 0.35s ease-out var(--d, 0s) both;

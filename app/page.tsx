@@ -23,29 +23,38 @@ export default function Home() {
       <main id="top">
         <section aria-labelledby="hero-title" className="pt-14 pb-14 sm:pt-24 sm:pb-20">
           <Container>
-            <p className="text-center">
+            <p className="fade-in text-center">
               <a
                 href={site.repo}
                 className="group text-[15px] text-mute transition-colors hover:text-foreground"
               >
-                <span className="mr-3 text-strong group-hover:text-foreground">New</span>
+                <span className="mr-3 text-mint">New</span>
                 v0.2 in development <span aria-hidden="true">→</span>
               </a>
             </p>
             <h1
               id="hero-title"
-              className="mt-6 text-center text-[2.375rem] leading-[1.06] font-medium tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]"
+              style={{ "--d": "0.08s" } as React.CSSProperties}
+              className="fade-in mt-6 text-center text-[2.375rem] leading-[1.06] font-medium tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]"
             >
               The open-source coding agent{" "}
               <br className="hidden lg:block" />
               for your terminal
             </h1>
-            <p className="mx-auto mt-6 max-w-[40ch] text-center text-[17px] leading-relaxed text-balance lg:max-w-none">
+            <p
+              style={{ "--d": "0.16s" } as React.CSSProperties}
+              className="fade-in mx-auto mt-6 max-w-[40ch] text-center text-[17px] leading-relaxed text-balance lg:max-w-none">
               Describe a task, and Kivo reads your code, edits files, and runs
               your tests until it&apos;s done.
             </p>
-            <InstallActions className="mt-9" />
-            <div className="mt-14 sm:mt-16">
+            <InstallActions
+              className="fade-in mt-9"
+              style={{ "--d": "0.24s" } as React.CSSProperties}
+            />
+            <div
+              className="fade-in mt-14 sm:mt-16"
+              style={{ "--d": "0.36s" } as React.CSSProperties}
+            >
               <HeroSession />
             </div>
           </Container>
@@ -92,7 +101,7 @@ export default function Home() {
         </FeatureSection>
 
         <section id="install" aria-labelledby="install-title" className="py-14 sm:py-24">
-          <Container>
+          <Container data-reveal>
             <h2
               id="install-title"
               className="text-center text-[2rem] leading-[1.1] font-medium tracking-[-0.03em] text-foreground sm:text-5xl"
@@ -107,7 +116,7 @@ export default function Home() {
       <footer className="mt-auto border-t border-border">
         <Container className="flex flex-col gap-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <Logo size={20} strokeWidth={6} />
+            <Logo size={18} />
             <p>Open source under the MIT license.</p>
           </div>
           <ul className="flex items-center gap-6">
