@@ -15,7 +15,7 @@ const results = [
   { model: "anthropic/claude-haiku-5-5", passed: "30/30", steps: 28, cost: "$0.017" },
 ];
 
-const panel = "overflow-x-auto rounded-[14px] border border-border bg-panel";
+const panel = "overflow-x-auto rounded-[14px] border border-border bg-surface";
 const caption = "px-5 pt-4 pb-3 text-left text-[15px] text-foreground sm:px-7";
 const th = "h-10 px-5 text-left text-xs font-normal text-mute first:sm:pl-7 last:sm:pr-7";
 const td = "h-12 border-t border-border px-5 first:sm:pl-7 last:sm:pr-7";
@@ -62,7 +62,7 @@ export function Evals() {
                   <th scope="row" className={cn(td, "text-left font-mono font-normal whitespace-nowrap text-strong")}>
                     {row.model}
                   </th>
-                  <td className={cn(td, num, "text-mint")}>{row.passed}</td>
+                  <td className={cn(td, num, "text-blue")}>{row.passed}</td>
                   <td className={cn(td, num)}>{row.steps}</td>
                   <td className={cn(td, num, "text-strong")}>{row.cost}</td>
                 </tr>

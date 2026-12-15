@@ -75,7 +75,7 @@ export function FeatureSection({
             <p className="max-w-[48ch] text-[17px] leading-relaxed">{description}</p>
             <a
               href={href}
-              className="mt-5 inline-block text-[15px] text-mint transition-colors hover:text-mint-deep"
+              className="mt-5 inline-block text-[15px] text-blue transition-colors hover:text-blue-dim"
             >
               Learn more <span aria-hidden="true">→</span>
             </a>
