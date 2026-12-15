@@ -82,7 +82,7 @@ export function FeatureSection({
           <SectionLabel number={number} label={label} />
           <h2
             id={`${id}-title`}
-            className="mt-6 max-w-[20ch] text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
+            className="mt-6 max-w-[20ch] text-4xl leading-[1.05] font-medium tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
           >
             {title}
           </h2>

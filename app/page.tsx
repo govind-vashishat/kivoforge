@@ -69,7 +69,7 @@ export default function Home() {
             <h1
               id="hero-title"
               style={at(0.08)}
-              className="fade-in mt-7 max-w-[14ch] text-[2.75rem] leading-[1] font-semibold tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-[5.25rem]"
+              className="fade-in mt-7 max-w-[14ch] text-[2.75rem] leading-[1] font-medium tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-[5.25rem]"
             >
               The open-source coding agent for your terminal
             </h1>
@@ -132,7 +132,7 @@ export default function Home() {
           <Container data-reveal className="flex flex-col items-center text-center">
             <h2
               id="install-title"
-              className="max-w-[16ch] text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
+              className="max-w-[16ch] text-4xl leading-[1.05] font-medium tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
             >
               Try Kivo in your next project
             </h2>
