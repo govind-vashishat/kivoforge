@@ -32,16 +32,33 @@ export function InstallActions({
   );
 }
 
+export type Feature = { title: string; text: string };
+
+export function FeatureGrid({ items }: { items: Feature[] }) {
+  return (
+    <ul className="grid gap-x-10 gap-y-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((item) => (
+        <li key={item.title}>
+          <h3 className="text-[17px] font-medium text-foreground">{item.title}</h3>
+          <p className="mt-2 leading-relaxed">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Linear-style section: title left, description right, product visual below. */
 export function FeatureSection({
   id,
   title,
   description,
+  href = site.readme,
   children,
 }: {
   id: string;
   title: string;
   description: string;
+  href?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -57,7 +74,7 @@ export function FeatureSection({
           <div className="lg:pt-2">
             <p className="max-w-[48ch] text-[17px] leading-relaxed">{description}</p>
             <a
-              href={site.readme}
+              href={href}
               className="mt-5 inline-block text-[15px] text-mint transition-colors hover:text-mint-deep"
             >
               Learn more <span aria-hidden="true">→</span>

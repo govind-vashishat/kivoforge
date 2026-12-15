@@ -1,4 +1,3 @@
-import { ChevronDown, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Wrapper for a product visual. Decorative: the section text describes it. */
@@ -76,14 +75,12 @@ export function Prompt({
 export function ToolLine({
   name,
   arg,
-  running,
   className,
   style,
   dotClassName,
 }: {
   name: string;
   arg: string;
-  running?: boolean;
   className?: string;
   style?: React.CSSProperties;
   dotClassName?: string;
@@ -92,46 +89,10 @@ export function ToolLine({
     <p className={cn("flex items-center gap-[1ch]", className)} style={style}>
       <span
         style={style}
-        className={cn(
-          "size-1.5 shrink-0 rounded-full",
-          running ? "bg-mint-deep motion-safe:animate-pulse" : "bg-mint",
-          dotClassName,
-        )}
+        className={cn("size-1.5 shrink-0 rounded-full bg-mint", dotClassName)}
       />
       <span className="w-[10ch] shrink-0 text-mute">{name}</span>
       <span className="whitespace-nowrap text-strong">{arg}</span>
     </p>
-  );
-}
-
-export type TreeItem = {
-  name: string;
-  depth: number;
-  dir?: boolean;
-  active?: boolean;
-};
-
-export function FileTree({ items }: { items: TreeItem[] }) {
-  return (
-    <ul className="font-mono text-xs leading-7 sm:text-[13px]">
-      {items.map((item, i) => (
-        <li
-          key={i}
-          style={{ paddingLeft: `${0.75 + item.depth * 1}rem` }}
-          className={cn(
-            "flex items-center gap-2 pr-3 whitespace-nowrap",
-            item.dir ? "text-strong" : "text-mute",
-            item.active && "bg-hover text-foreground",
-          )}
-        >
-          {item.dir ? (
-            <ChevronDown className="size-3.5 text-faint" />
-          ) : (
-            <FileText className="size-3.5 text-faint" />
-          )}
-          {item.name}
-        </li>
-      ))}
-    </ul>
   );
 }

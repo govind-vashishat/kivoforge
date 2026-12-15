@@ -1,13 +1,34 @@
-import { Container, FeatureSection, InstallActions } from "@/components/layout";
+import {
+  Container,
+  FeatureGrid,
+  FeatureSection,
+  InstallActions,
+  type Feature,
+} from "@/components/layout";
 import { Logo } from "@/components/logo";
 import { SiteNav } from "@/components/site-nav";
-import { DiffVisual } from "@/components/visuals/diff-visual";
-import { EditorVisual } from "@/components/visuals/editor-visual";
 import { EvalsVisual } from "@/components/visuals/evals-visual";
 import { HeroSession } from "@/components/visuals/hero-session";
-import { ProjectVisual } from "@/components/visuals/project-visual";
-import { TestsVisual } from "@/components/visuals/tests-visual";
 import { site } from "@/lib/site";
+
+const features: Feature[] = [
+  {
+    title: "Works in your project",
+    text: "Run Kivo from the root of your project. It reads and searches your files before it changes anything.",
+  },
+  {
+    title: "Edits you can review",
+    text: "Every change is shown as a diff and waits for your approval. Edits are exact replacements, so one that doesn't match fails instead of landing in the wrong place.",
+  },
+  {
+    title: "Checks its own work",
+    text: "Kivo runs your tests, reads the output, and keeps going until the task is done.",
+  },
+  {
+    title: "Follows your AGENTS.md",
+    text: "Kivo reads project instructions from AGENTS.md in the project root: test commands, style rules, folders not to touch. It's the same file other coding agents use.",
+  },
+];
 
 const footerLink = "text-mute transition-colors hover:text-foreground";
 
@@ -69,26 +90,11 @@ export default function Home() {
 
         <FeatureSection
           id="features"
-          title="Works in your project"
-          description="Run Kivo from any project folder. It reads and searches your files to understand the code before it changes anything."
+          title="How Kivo works"
+          description="Kivo reads and edits files in your project, runs shell commands, and uses the results to decide what to do next."
+          href={`${site.repo}#how-it-works`}
         >
-          <ProjectVisual />
-        </FeatureSection>
-
-        <FeatureSection
-          id="edits"
-          title="Edits you can review"
-          description="Changes are made as exact text replacements, so every edit is small and easy to check. If an edit doesn't match the file, Kivo sees the error and tries again."
-        >
-          <DiffVisual />
-        </FeatureSection>
-
-        <FeatureSection
-          id="checks"
-          title="Checks its own work"
-          description="Kivo runs your tests and other commands, reads the output, and keeps going until the task is done or it needs your input."
-        >
-          <TestsVisual />
+          <FeatureGrid items={features} />
         </FeatureSection>
 
         <FeatureSection
@@ -97,14 +103,6 @@ export default function Home() {
           description="Kivo is tested against small projects that each contain a real bug and a test that checks the fix. Every change is measured: pass rate, steps taken, and tokens used."
         >
           <EvalsVisual />
-        </FeatureSection>
-
-        <FeatureSection
-          id="code"
-          title="Small enough to read"
-          description="Kivo is a few TypeScript files with no agent framework. The agent core reports everything it does as events, so the terminal interface, the eval runner, and the upcoming web interface all use the same agent."
-        >
-          <EditorVisual />
         </FeatureSection>
 
         <section id="install" aria-labelledby="install-title" className="py-14 sm:py-24">

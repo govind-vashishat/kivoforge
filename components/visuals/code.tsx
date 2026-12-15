@@ -64,35 +64,6 @@ export function UnifiedDiff({ lines }: { lines: DiffLine[] }) {
   );
 }
 
-/** One side of a side-by-side diff. `null` is an empty slot opposite a changed line. */
-export function DiffSide({
-  lines,
-  className,
-}: {
-  lines: (Omit<DiffLine, "o"> | null)[];
-  className?: string;
-}) {
-  return (
-    <div className={cn("min-w-0 overflow-hidden py-2", className)}>
-      {lines.map((line, i) =>
-        line ? (
-          <div key={i} className={cn("flex whitespace-pre", rowTone[line.t])}>
-            <span className="w-[4ch] shrink-0 text-right text-faint">{line.n}</span>
-            <span className={cn("w-[3ch] shrink-0 text-center", signTone[line.t])}>
-              {sign[line.t]}
-            </span>
-            <span className="text-strong">
-              <Code>{line.code}</Code>
-            </span>
-          </div>
-        ) : (
-          <div key={i} className="bg-raised/60 whitespace-pre"> </div>
-        ),
-      )}
-    </div>
-  );
-}
-
 export function DiffStat({ added, removed }: { added: number; removed: number }) {
   return (
     <span className="font-mono text-xs">
