@@ -39,7 +39,7 @@ const features: Feature[] = [
 
 const at = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
-const footerLink ="text-mute transition-colors hover:text-foreground";
+const footerLink = "transition-colors hover:text-mute";
 
 const footerLinks = [
   { label: "GitHub", href: site.repo },
@@ -148,12 +148,12 @@ export default function Home() {
       </main>
 
       <footer className="mt-auto border-t border-border">
-        <Container className="flex flex-col gap-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <Logo size={18} />
-            <span className="text-foreground">Kivo</span>
+        <Container className="flex flex-col gap-4 py-8 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <Logo size={16} />
+            <span className="text-mute">Kivo</span>
           </div>
-          <ul className="flex flex-wrap items-center gap-6">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {footerLinks.map((link) => (
               <li key={link.label}>
                 <a href={link.href} className={footerLink}>
