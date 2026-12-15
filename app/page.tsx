@@ -111,6 +111,8 @@ export default function Home() {
 
         <FeatureSection
           id="features"
+          number="01"
+          label="Features"
           title="How Kivo works"
           description="Kivo reads and edits files in your project, runs shell commands, and uses the results to decide what to do next."
           href={`${site.repo}#how-it-works`}
@@ -120,6 +122,8 @@ export default function Home() {
 
         <FeatureSection
           id="models"
+          number="02"
+          label="Models"
           title="Use any model"
           description="Kivo works with models from OpenAI, Anthropic and DeepSeek. Pick one when you start, or switch in the middle of a conversation."
           href={`${site.repo}#choosing-a-model`}
@@ -129,6 +133,8 @@ export default function Home() {
 
         <FeatureSection
           id="evals"
+          number="03"
+          label="Evals"
           title="Measured with evals"
           description="Kivo is tested against six small projects, each with a known bug and a test that checks the fix. Every run records whether it passed, the steps it took, and what it cost."
           href={`${site.repo}#evaluation`}

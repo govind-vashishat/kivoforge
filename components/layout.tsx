@@ -62,44 +62,61 @@ export function FeatureGrid({ items }: { items: Feature[] }) {
   );
 }
 
-/** Linear-style section: title left, description right, product visual below. */
+function SectionLabel({ number, label }: { number: string; label: string }) {
+  return (
+    <p className="flex items-center gap-3 text-sm text-foreground">
+      <span className="grid grid-cols-2 gap-0.5" aria-hidden="true">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className="size-1.5 rounded-full bg-blue" />
+        ))}
+      </span>
+      <span className="font-mono">{number}</span>
+      <span className="h-px w-8 bg-border" aria-hidden="true" />
+      {label}
+    </p>
+  );
+}
+
 export function FeatureSection({
   id,
+  number,
+  label,
   title,
   description,
   href = site.readme,
   children,
 }: {
   id: string;
+  number: string;
+  label: string;
   title: string;
   description: string;
   href?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="py-14 sm:py-20">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-20 sm:py-28">
       <Container>
-        <div data-reveal className="grid gap-5 lg:grid-cols-2 lg:gap-16">
+        <div data-reveal>
+          <SectionLabel number={number} label={label} />
           <h2
             id={`${id}-title`}
-            className="text-[1.75rem] leading-[1.1] font-medium tracking-[-0.025em] text-balance text-foreground sm:text-4xl lg:text-[2.75rem]"
+            className="mt-6 max-w-[20ch] text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
           >
             {title}
           </h2>
-          <div className="lg:pt-2">
-            <p className="max-w-[48ch] text-[17px] leading-relaxed">{description}</p>
-            <a
-              href={href}
-              className="mt-5 inline-block text-[15px] text-blue transition-colors hover:text-blue-dim"
-            >
-              Learn more <span aria-hidden="true">→</span>
-            </a>
-          </div>
+          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed">{description}</p>
+          <a
+            href={href}
+            className="mt-5 inline-block text-[15px] text-foreground transition-colors hover:text-strong"
+          >
+            Learn more <span aria-hidden="true">→</span>
+          </a>
         </div>
         <div
           data-reveal
           style={{ "--d": "0.12s" } as React.CSSProperties}
-          className="mt-10 sm:mt-14"
+          className="mt-12 sm:mt-14"
         >
           {children}
         </div>
