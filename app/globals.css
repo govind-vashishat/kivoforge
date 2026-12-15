@@ -115,6 +115,10 @@
     mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
   }
 
+  .hero-glow {
+    background: radial-gradient(ellipse 50% 55% at 50% 65%, rgb(47 80 145 / 0.55), transparent 75%);
+  }
+
   .dot-grid {
     background-image: radial-gradient(var(--line) 1px, transparent 1px);
     background-size: 18px 18px;
