@@ -123,6 +123,12 @@
     background: radial-gradient(ellipse 50% 55% at 50% 65%, rgb(47 80 145 / 0.55), transparent 75%);
   }
 
+  .hero-backdrop {
+    background:
+      linear-gradient(rgb(10 10 10 / 0.5), rgb(10 10 10 / 0.5)),
+      linear-gradient(135deg, #06c4fc, #2a6ffb 50%, #7a26f9);
+  }
+
   .dot-grid {
     background-image: radial-gradient(var(--line) 1px, transparent 1px);
     background-size: 18px 18px;
