@@ -33,7 +33,7 @@ export function SiteNav() {
           </ul>
           <a
             href="#install"
-            className={cn(buttonVariants(), "ml-2 h-10 rounded-xl px-4 text-sm")}
+            className={cn(buttonVariants({ variant: "brand" }), "ml-2 h-10 rounded-xl px-4 text-sm")}
           >
             Install
           </a>

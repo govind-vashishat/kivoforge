@@ -4,7 +4,7 @@ import {
   Container,
   FeatureGrid,
   FeatureSection,
-  PrimaryActions,
+  GitHubButton,
   type Feature,
 } from "@/components/layout";
 import { Evals } from "@/components/evals";
@@ -69,7 +69,7 @@ export default function Home() {
             <h1
               id="hero-title"
               style={at(0.08)}
-              className="fade-in mt-7 max-w-[14ch] text-[2.75rem] leading-[1] font-semibold tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-[5.25rem]"
+              className="fade-in mt-7 max-w-[14ch] text-[2.75rem] leading-[1] font-medium tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-[5.25rem]"
             >
               The open-source coding agent for your terminal
             </h1>
@@ -81,8 +81,8 @@ export default function Home() {
               your tests until it&apos;s done.
             </p>
             <div style={at(0.24)} className="fade-in mt-10 flex flex-col items-center gap-5">
-              <PrimaryActions />
               <CopyInstall />
+              <GitHubButton />
               <p className="text-sm text-faint">
                 Needs an API key for OpenAI, Anthropic or DeepSeek.
               </p>
@@ -132,7 +132,7 @@ export default function Home() {
           <Container data-reveal className="flex flex-col items-center text-center">
             <h2
               id="install-title"
-              className="max-w-[16ch] text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
+              className="max-w-[16ch] text-4xl leading-[1.05] font-medium tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
             >
               Try Kivo in your next project
             </h2>
@@ -142,7 +142,7 @@ export default function Home() {
               folder.
             </p>
             <CopyInstall className="mt-10" />
-            <PrimaryActions className="mt-6" />
+            <GitHubButton className="mt-5" />
           </Container>
         </section>
       </main>
