@@ -4,7 +4,7 @@ import {
   Container,
   FeatureGrid,
   FeatureSection,
-  PrimaryActions,
+  GitHubButton,
   type Feature,
 } from "@/components/layout";
 import { Evals } from "@/components/evals";
@@ -81,8 +81,8 @@ export default function Home() {
               your tests until it&apos;s done.
             </p>
             <div style={at(0.24)} className="fade-in mt-10 flex flex-col items-center gap-5">
-              <PrimaryActions />
               <CopyInstall />
+              <GitHubButton />
               <p className="text-sm text-faint">
                 Needs an API key for OpenAI, Anthropic or DeepSeek.
               </p>
@@ -142,7 +142,7 @@ export default function Home() {
               folder.
             </p>
             <CopyInstall className="mt-10" />
-            <PrimaryActions className="mt-6" />
+            <GitHubButton className="mt-5" />
           </Container>
         </section>
       </main>
