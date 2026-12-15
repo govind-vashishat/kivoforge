@@ -3,15 +3,17 @@ import { cn } from "@/lib/utils";
 /** Wrapper for a product visual. Decorative: the section text describes it. */
 export function Visual({
   label,
+  fade = true,
   className,
   children,
 }: {
   label: string;
+  fade?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div role="img" aria-label={label} className={cn("visual-fade", className)}>
+    <div role="img" aria-label={label} className={cn(fade && "visual-fade", className)}>
       <div aria-hidden="true" className="h-full select-none">
         {children}
       </div>

@@ -1,3 +1,4 @@
+import { FileDiff, FileText, FolderSearch, ListChecks } from "lucide-react";
 import { CopyInstall } from "@/components/copy-install";
 import {
   Container,
@@ -11,43 +12,29 @@ import { Evals } from "@/components/evals";
 import { Logo } from "@/components/logo";
 import { SiteNav } from "@/components/site-nav";
 import { HeroSession } from "@/components/visuals/hero-session";
+import { ModelsVisual } from "@/components/visuals/models-visual";
 import { site } from "@/lib/site";
 
 const features: Feature[] = [
   {
     title: "Works in your project",
+    icon: FolderSearch,
     text: "Run Kivo from the root of your project. It reads and searches your files before it changes anything.",
   },
   {
     title: "Edits you can review",
+    icon: FileDiff,
     text: "Every change is shown as a diff and waits for your approval. Edits are exact replacements, so one that doesn't match fails instead of landing in the wrong place.",
   },
   {
     title: "Checks its own work",
+    icon: ListChecks,
     text: "Kivo runs your tests, reads the output, and keeps going until the task is done.",
   },
   {
     title: "Follows your AGENTS.md",
+    icon: FileText,
     text: "Kivo reads project instructions from AGENTS.md in the project root: test commands, style rules, folders not to touch. It's the same file other coding agents use.",
-  },
-];
-
-const modelFeatures: Feature[] = [
-  {
-    title: "Three providers",
-    text: "OpenAI, Anthropic and DeepSeek. Set the API key for the one you want to use; you only need one.",
-  },
-  {
-    title: "Pick with /model",
-    text: "/model opens a list of models you can filter by typing, with each one's context window and price from models.dev.",
-  },
-  {
-    title: "Switch mid-conversation",
-    text: "The conversation carries over when you switch models, even to a different provider.",
-  },
-  {
-    title: "Set the reasoning effort",
-    text: "/reasoning sets how much the model reasons, from none to max.",
   },
 ];
 
@@ -111,6 +98,8 @@ export default function Home() {
 
         <FeatureSection
           id="features"
+          number="01"
+          label="Features"
           title="How Kivo works"
           description="Kivo reads and edits files in your project, runs shell commands, and uses the results to decide what to do next."
           href={`${site.repo}#how-it-works`}
@@ -120,17 +109,21 @@ export default function Home() {
 
         <FeatureSection
           id="models"
+          number="02"
+          label="Models"
           title="Use any model"
-          description="Kivo works with models from OpenAI, Anthropic and DeepSeek. Pick one when you start, or switch in the middle of a conversation."
+          description="Kivo works with OpenAI, Anthropic and DeepSeek. Switch models mid-conversation with /model, a picker that shows each model's context window and price from models.dev. The conversation carries over, even across providers, and /reasoning sets the reasoning effort."
           href={`${site.repo}#choosing-a-model`}
         >
-          <FeatureGrid items={modelFeatures} />
+          <ModelsVisual />
         </FeatureSection>
 
         <FeatureSection
           id="evals"
+          number="03"
+          label="Evals"
           title="Measured with evals"
-          description="Kivo is tested against six small projects, each with a known bug and a test that checks the fix. Every run records whether it passed, the steps it took, and what it cost."
+          description="Kivo is tested against six small projects with known bugs, from a file that doesn't parse to four tickets in an order fulfillment system. Each has a test that checks the fix, and every run records whether it passed, the steps it took, and what it cost."
           href={`${site.repo}#evaluation`}
         >
           <Evals />
