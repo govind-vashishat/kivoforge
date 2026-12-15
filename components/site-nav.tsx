@@ -14,8 +14,9 @@ function subscribe(onChange: () => void) {
 
 const links = [
   { label: "Features", href: "#features" },
+  { label: "Models", href: "#models" },
   { label: "Evals", href: "#evals" },
-  { label: "Docs", href: site.docs },
+  { label: "README", href: site.readme },
 ];
 
 const linkClass = "text-sm text-mute transition-colors hover:text-foreground";
