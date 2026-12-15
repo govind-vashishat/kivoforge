@@ -1,8 +1,10 @@
+import { CopyInstall } from "@/components/copy-install";
 import {
   Container,
   FeatureGrid,
   FeatureSection,
   InstallActions,
+  PrimaryActions,
   type Feature,
 } from "@/components/layout";
 import { Evals } from "@/components/evals";
@@ -49,7 +51,9 @@ const modelFeatures: Feature[] = [
   },
 ];
 
-const footerLink = "text-mute transition-colors hover:text-foreground";
+const at = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
+
+const footerLink ="text-mute transition-colors hover:text-foreground";
 
 const footerLinks = [
   { label: "GitHub", href: site.repo },
@@ -61,47 +65,45 @@ const footerLinks = [
 export default function Home() {
   return (
     <div className="relative isolate flex min-h-full flex-col">
-      <div
-        className="page-wash pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px]"
-        aria-hidden="true"
-      />
       <SiteNav />
 
       <main id="top">
-        <section aria-labelledby="hero-title" className="pt-14 pb-14 sm:pt-24 sm:pb-20">
-          <Container>
-            <p className="fade-in text-center">
-              <a
-                href={site.releases}
-                className="group text-[15px] text-mute transition-colors hover:text-foreground"
-              >
-                <span className="text-blue">{site.version}</span> · Use any model{" "}
-                <span aria-hidden="true">→</span>
-              </a>
-            </p>
+        <section aria-labelledby="hero-title" className="pt-20 pb-16 sm:pt-28 sm:pb-24">
+          <Container className="flex flex-col items-center text-center">
+            <a
+              href={site.releases}
+              className="fade-in flex items-center gap-2.5 text-[15px] text-mute transition-colors hover:text-foreground"
+            >
+              <span className="size-1.5 rounded-full bg-blue" aria-hidden="true" />
+              <span className="font-mono text-foreground">{site.version}</span>
+              <span className="h-3.5 w-px bg-border" aria-hidden="true" />
+              Use any model
+              <span aria-hidden="true">→</span>
+            </a>
             <h1
               id="hero-title"
-              style={{ "--d": "0.08s" } as React.CSSProperties}
-              className="fade-in mt-6 text-center text-[2.375rem] leading-[1.06] font-medium tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]"
+              style={at(0.08)}
+              className="fade-in mt-7 max-w-[14ch] text-[2.75rem] leading-[1] font-semibold tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-[5.25rem]"
             >
-              The open-source coding agent{" "}
-              <br className="hidden lg:block" />
-              for your terminal
+              The open-source coding agent for your terminal
             </h1>
             <p
-              style={{ "--d": "0.16s" } as React.CSSProperties}
-              className="fade-in mx-auto mt-6 max-w-[40ch] text-center text-[17px] leading-relaxed text-balance lg:max-w-none">
+              style={at(0.16)}
+              className="fade-in mt-7 max-w-[44ch] text-lg leading-relaxed text-balance sm:text-xl"
+            >
               Describe a task, and Kivo reads your code, edits files, and runs
               your tests until it&apos;s done.
             </p>
-            <InstallActions
-              className="fade-in mt-9"
-              style={{ "--d": "0.24s" } as React.CSSProperties}
-            />
-            <div
-              className="fade-in mt-14 sm:mt-16"
-              style={{ "--d": "0.36s" } as React.CSSProperties}
-            >
+            <div style={at(0.24)} className="fade-in mt-10 flex flex-col items-center gap-5">
+              <PrimaryActions />
+              <CopyInstall />
+              <p className="text-sm text-faint">
+                Needs an API key for OpenAI, Anthropic or DeepSeek.
+              </p>
+            </div>
+          </Container>
+          <Container>
+            <div className="fade-in mt-16 sm:mt-20" style={at(0.36)}>
               <HeroSession />
             </div>
           </Container>

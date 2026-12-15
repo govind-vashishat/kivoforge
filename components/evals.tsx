@@ -23,7 +23,7 @@ const num = "text-right tabular-nums";
 
 export function Evals() {
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6 [&>*]:min-w-0">
       <div className={panel}>
         <table className="w-full text-sm">
           <caption className={caption}>Sandboxes</caption>

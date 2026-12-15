@@ -33,17 +33,17 @@ export function Window({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[14px] border border-border bg-surface",
+        "overflow-hidden rounded-[18px] border border-border bg-background",
         className,
       )}
     >
-      <div className="relative flex h-10 items-center border-b border-border px-4">
+      <div className="relative flex h-11 items-center border-b border-border px-4">
         <div className="flex gap-1.5">
           <span className="size-2.5 rounded-full bg-border" />
           <span className="size-2.5 rounded-full bg-border" />
           <span className="size-2.5 rounded-full bg-border" />
         </div>
-        <p className="absolute inset-x-0 text-center font-mono text-xs text-mute">
+        <p className="absolute inset-x-0 text-center font-mono text-xs text-faint">
           {title}
         </p>
       </div>
@@ -91,8 +91,8 @@ export function ToolLine({
         style={style}
         className={cn("size-1.5 shrink-0 rounded-full bg-blue", dotClassName)}
       />
-      <span className="w-[10ch] shrink-0 text-mute">{name}</span>
-      <span className="whitespace-nowrap text-strong">{arg}</span>
+      <span className="w-[10ch] shrink-0 text-foreground">{name}</span>
+      <span className="truncate text-mute">{arg}</span>
     </p>
   );
 }

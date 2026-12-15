@@ -35,60 +35,60 @@ const at = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSPropertie
 
 export function HeroSession() {
   return (
-    <Visual
-      label="A Kivo session in a terminal: Kivo reads two files, edits src/currency.ts, runs the tests, and reports that 12 tests passed. A panel beside it shows the diff."
-      className="relative lg:h-[620px]"
-    >
-      <Window
-        title="~/projects/invoices"
-        className="lg:absolute lg:inset-0"
-        bodyClassName="px-5 pt-5 pb-20 sm:px-7 sm:pt-7 lg:max-w-[54%]"
-      >
-        <Prompt className="seq" style={at(0.2)}>
-          fix the failing currency conversion test
-        </Prompt>
-        <div className="mt-6">
-          {steps.map(([name, arg, start, run], i) => (
-            <ToolLine
-              key={i}
-              name={name}
-              arg={arg}
-              className="seq"
-              dotClassName="seq-dot"
-              style={{ ...at(start), "--run": `${run}s` } as React.CSSProperties}
-            />
-          ))}
-        </div>
-        <p className="seq mt-6 text-blue" style={at(5.4)}>
-          ✓ 12 tests passed
-        </p>
-        <p className="seq mt-6 max-w-[58ch] text-strong" style={at(5.8)}>
-          Fixed rounding in convert(): amounts were rounded before applying the
-          exchange rate. Rounding now happens once, after conversion.
-        </p>
-        <p className="seq mt-6 flex gap-[1ch]" style={at(6.4)}>
-          <span className="text-blue">❯</span>
-          <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-blue" />
-        </p>
-      </Window>
-
+    <div className="relative">
       <div
-        className="seq relative -mt-12 ml-8 w-[620px] overflow-hidden rounded-[12px] border border-border bg-surface shadow-2xl shadow-black/70 sm:ml-24 lg:absolute lg:top-[76px] lg:right-[-40px] lg:mt-0 lg:ml-0 lg:h-[600px] lg:w-[50%]"
-        style={at(3.8)}
+        aria-hidden="true"
+        className="hero-glow pointer-events-none absolute inset-x-0 -top-32 -z-10 h-80"
+      />
+      <Visual
+        label="A Kivo session in a terminal: Kivo reads two files, edits src/currency.ts, runs the tests, and reports that 12 tests passed. A panel beside it shows the diff."
+        className="rounded-[24px] border border-border bg-surface p-1.5 sm:p-2"
       >
-        <div className="flex h-11 items-center justify-between border-b border-border px-4">
-          <p className="font-sans text-[13px] text-strong">Changed 1 file</p>
-          <span className="lg:mr-36">
-            <DiffStat added={3} removed={2} />
-          </span>
-        </div>
-        <p className="border-b border-border px-4 py-2 font-mono text-xs text-mute">
-          src/currency.ts
-        </p>
-        <div className="font-mono text-xs leading-6 sm:text-[13px]">
-          <UnifiedDiff lines={diff} />
-        </div>
-      </div>
-    </Visual>
+        <Window
+          title="~/projects/invoices"
+          bodyClassName="grid gap-8 px-5 pt-6 pb-16 sm:px-8 sm:pt-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10 lg:pr-0 lg:pb-24"
+        >
+          <div className="min-w-0">
+            <Prompt className="seq" style={at(0.2)}>
+              fix the failing currency conversion test
+            </Prompt>
+            <div className="mt-6">
+              {steps.map(([name, arg, start, run], i) => (
+                <ToolLine
+                  key={i}
+                  name={name}
+                  arg={arg}
+                  className="seq"
+                  dotClassName="seq-dot"
+                  style={{ ...at(start), "--run": `${run}s` } as React.CSSProperties}
+                />
+              ))}
+            </div>
+            <p className="seq mt-6 text-add" style={at(5.4)}>
+              ✓ 12 tests passed
+            </p>
+            <p className="seq mt-6 max-w-[52ch] text-strong" style={at(5.8)}>
+              Fixed rounding in convert(): amounts were rounded before applying the
+              exchange rate. Rounding now happens once, after conversion.
+            </p>
+            <p className="seq mt-6 flex gap-[1ch]" style={at(6.4)}>
+              <span className="text-blue">❯</span>
+              <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-mute" />
+            </p>
+          </div>
+
+          <div
+            className="seq min-w-0 overflow-hidden rounded-xl border border-border bg-surface lg:rounded-r-none lg:border-r-0"
+            style={at(3.8)}
+          >
+            <div className="flex h-11 items-center gap-4 border-b border-border px-4">
+              <p className="text-strong">src/currency.ts</p>
+              <DiffStat added={3} removed={2} />
+            </div>
+            <UnifiedDiff lines={diff} />
+          </div>
+        </Window>
+      </Visual>
+    </div>
   );
 }
