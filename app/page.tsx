@@ -11,6 +11,7 @@ import { Evals } from "@/components/evals";
 import { Logo } from "@/components/logo";
 import { SiteNav } from "@/components/site-nav";
 import { HeroSession } from "@/components/visuals/hero-session";
+import { ModelsVisual } from "@/components/visuals/models-visual";
 import { site } from "@/lib/site";
 
 const features: Feature[] = [
@@ -29,25 +30,6 @@ const features: Feature[] = [
   {
     title: "Follows your AGENTS.md",
     text: "Kivo reads project instructions from AGENTS.md in the project root: test commands, style rules, folders not to touch. It's the same file other coding agents use.",
-  },
-];
-
-const modelFeatures: Feature[] = [
-  {
-    title: "Three providers",
-    text: "OpenAI, Anthropic and DeepSeek. Set the API key for the one you want to use; you only need one.",
-  },
-  {
-    title: "Pick with /model",
-    text: "/model opens a list of models you can filter by typing, with each one's context window and price from models.dev.",
-  },
-  {
-    title: "Switch mid-conversation",
-    text: "The conversation carries over when you switch models, even to a different provider.",
-  },
-  {
-    title: "Set the reasoning effort",
-    text: "/reasoning sets how much the model reasons, from none to max.",
   },
 ];
 
@@ -125,10 +107,10 @@ export default function Home() {
           number="02"
           label="Models"
           title="Use any model"
-          description="Kivo works with models from OpenAI, Anthropic and DeepSeek. Pick one when you start, or switch in the middle of a conversation."
+          description="Kivo works with OpenAI, Anthropic and DeepSeek. Switch models mid-conversation with /model, a picker that shows each model's context window and price from models.dev. The conversation carries over, even across providers, and /reasoning sets the reasoning effort."
           href={`${site.repo}#choosing-a-model`}
         >
-          <FeatureGrid items={modelFeatures} />
+          <ModelsVisual />
         </FeatureSection>
 
         <FeatureSection
