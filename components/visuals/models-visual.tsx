@@ -1,12 +1,11 @@
 import { Plus } from "lucide-react";
 import { Visual } from "@/components/visuals/primitives";
-import { ProviderLogo, type Provider } from "@/components/visuals/provider-logos";
 import { cn } from "@/lib/utils";
 
-const providers: { id: Provider; name: string }[] = [
-  { id: "openai", name: "OpenAI" },
-  { id: "anthropic", name: "Anthropic" },
-  { id: "deepseek", name: "DeepSeek" },
+const providers = [
+  { id: "openai", name: "OpenAI", tilt: "-rotate-6" },
+  { id: "anthropic", name: "Anthropic", tilt: "rotate-3" },
+  { id: "deepseek", name: "DeepSeek", tilt: "-rotate-2" },
 ];
 
 // Context windows and prices per million tokens, from models.dev (December 2026).
@@ -19,6 +18,7 @@ const models = [
 const selected = 1;
 
 const card = "rounded-2xl border border-border bg-surface";
+const tile = "flex shrink-0 items-center justify-center rounded-[20px] border border-border bg-surface";
 const cols =
   "grid grid-cols-[minmax(0,1fr)_6ch_7ch] items-center gap-x-4 px-5 sm:grid-cols-[minmax(0,1fr)_7ch_7ch_8ch] sm:gap-x-6";
 
@@ -26,32 +26,41 @@ export function ModelsVisual() {
   return (
     <Visual
       fade={false}
-      label="Two cards on a dotted panel. One lists the providers OpenAI, Anthropic and DeepSeek, with more coming. The other is the /model picker, listing four models with their context window and input and output price per million tokens."
+      label="A dotted panel with tilted tiles showing the OpenAI, Anthropic and DeepSeek logos and a faint tile saying more are coming, next to the /model picker card, listing four models with their context window and input and output price per million tokens."
       className="dot-grid relative rounded-[24px] border border-border bg-background p-4 sm:p-8 lg:h-[440px] lg:p-0"
     >
       <div className="flex flex-col gap-4 sm:gap-6 lg:block">
-        <div className={cn(card, "p-5 sm:w-[280px] lg:absolute lg:top-14 lg:left-[7%] lg:w-[25%]")}>
-          <p className="text-xs text-faint">Providers</p>
-          <ul className="mt-4 space-y-3.5 text-[15px]">
-            {providers.map((provider) => (
-              <li key={provider.id} className="flex items-center gap-3 text-foreground">
-                <ProviderLogo provider={provider.id} />
-                {provider.name}
-              </li>
-            ))}
-            <li className="flex items-center gap-3 text-faint">
-              <span className="grid size-5 place-items-center rounded-full border border-dashed border-faint">
-                <Plus className="size-3" />
-              </span>
-              More coming
+        <ul className="flex items-center pl-1 lg:absolute lg:bottom-14 lg:left-[6%] lg:z-20">
+          {providers.map((provider) => (
+            <li
+              key={provider.id}
+              className={cn(tile, "-mr-2.5 size-16 sm:size-[76px]", provider.tilt)}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
+              <img
+                src={`/providers/${provider.id}.png`}
+                alt={provider.name}
+                width={36}
+                height={36}
+                className="size-8 sm:size-9"
+              />
             </li>
-          </ul>
-        </div>
+          ))}
+          <li
+            className={cn(
+              tile,
+              "ml-1 h-16 rotate-2 gap-1.5 border-dashed px-4 text-sm text-faint sm:h-[76px] sm:px-5",
+            )}
+          >
+            <Plus className="size-4" />
+            More coming
+          </li>
+        </ul>
 
         <div
           className={cn(
             card,
-            "overflow-hidden font-mono text-xs leading-6 sm:text-[13px] lg:absolute lg:top-28 lg:right-[5%] lg:z-10 lg:w-[64%]",
+            "overflow-hidden font-mono text-xs leading-6 sm:text-[13px] lg:absolute lg:top-12 lg:right-[5%] lg:z-10 lg:w-[55%]",
           )}
         >
           <p className="flex items-center gap-[1ch] border-b border-border px-5 py-3">
