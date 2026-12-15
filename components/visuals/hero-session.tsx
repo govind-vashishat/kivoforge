@@ -1,4 +1,5 @@
 import { DiffStat, UnifiedDiff, type DiffLine } from "@/components/visuals/code";
+import { KivoBanner } from "@/components/visuals/kivo-banner";
 import { Prompt, ToolLine, Visual, Window } from "@/components/visuals/primitives";
 
 // [tool, argument, start (s), run time (s)]
@@ -41,7 +42,7 @@ export function HeroSession() {
         className="hero-glow pointer-events-none absolute inset-x-0 -top-32 -z-10 h-80"
       />
       <Visual
-        label="A Kivo session in a terminal: Kivo reads two files, edits src/currency.ts, runs the tests, and reports that 12 tests passed. A panel beside it shows the diff."
+        label="A Kivo session in a terminal: after the startup banner, Kivo reads two files, edits src/currency.ts, runs the tests, and reports that 12 tests passed. A panel beside it shows the diff."
         className="rounded-[24px] border border-border bg-surface p-1.5 sm:p-2"
       >
         <div className="hero-backdrop rounded-[18px] px-3 pt-6 sm:px-10 sm:pt-12 lg:px-16 lg:pt-16">
@@ -51,6 +52,7 @@ export function HeroSession() {
             bodyClassName="grid gap-8 px-5 pt-6 pb-16 sm:px-8 sm:pt-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10 lg:pr-0 lg:pb-24"
           >
             <div className="min-w-0">
+              <KivoBanner cwd="~/projects/invoices" className="seq mb-8" style={at(0.05)} />
               <Prompt className="seq" style={at(0.2)}>
                 fix the failing currency conversion test
               </Prompt>
