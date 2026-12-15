@@ -5,27 +5,42 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-geist-sans);
+
+  /* Kivo terminal palette (kivo/src/cli/ui/theme.ts) */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--line);
+  --color-foreground: var(--foreground);
+  --color-strong: var(--strong);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-blue: var(--blue);
+  --color-blue-dim: var(--blue-dim);
+  --color-add: var(--add);
+  --color-del: var(--del);
+  --color-add-bg: var(--add-bg);
+  --color-del-bg: var(--del-bg);
+
+  /* shadcn roles */
   --color-ring: var(--ring);
   --color-input: var(--input);
-  --color-border: var(--border);
   --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
   --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
   --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
+  --color-popover-foreground: var(--popover-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -33,73 +48,41 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-
-  /* Ink + Mint (matches the CLI theme in kivo/src/cli/ui/theme.ts) */
-  --color-white: #f5f6f7;
-  --color-strong: var(--strong);
-  --color-mute: var(--mute);
-  --color-faint: var(--faint);
-  --color-rule: var(--rule);
-  --color-key: var(--key);
-  --color-panel: var(--panel);
-  --color-raised: var(--raised);
-  --color-hover: var(--hover);
-  --color-dot: var(--dot);
-
-  --color-mint: var(--mint);
-  --color-mint-deep: var(--mint-deep);
-  --color-add: var(--add);
-  --color-del: var(--del);
-  --color-add-bg: var(--add-bg);
-  --color-del-bg: var(--del-bg);
 }
 
-/* Dark only. */
 :root {
   color-scheme: dark;
-  /* base */
-  --background: #000000;
-  --foreground: #f5f6f7;
-  --strong: #d0d3d8;
-  --mute: #8a8f98;
-  --faint: #5c6068;
-  --rule: #1e2321;
-  --key: #2a2e2c;
-  /* Neutral editor greys for panels and product visuals (no green tint). */
-  --panel: #0f1011;
-  --raised: #141517;
-  --hover: #1a1b1e;
-  --line: #23252a;
-  --dot: #2c2e33;
 
-  /* accent: the one accent for links, CTAs and highlights */
-  --mint: #4fe3b0;
-  --mint-deep: #2a8f72;
-
-  /* status (diffs, test results) */
+  --background: #0a0a0a;
+  --surface: #151515;
+  --line: #232323;
+  --foreground: #f4f4f3;
+  --strong: #d4d4d2;
+  --mute: #a3a3a0;
+  --faint: #6b6b69;
+  --blue: #6a9ee8;
+  --blue-dim: #2f5091;
   --add: #4cb782;
   --del: #eb5757;
   --add-bg: #16241f;
   --del-bg: #291819;
 
-  /* shadcn roles */
-  --card: var(--panel);
+  --card: var(--surface);
   --card-foreground: var(--foreground);
-  --popover: var(--raised);
+  --popover: var(--surface);
   --popover-foreground: var(--foreground);
-  --primary: var(--mint);
-  --primary-foreground: var(--background); /* ink on mint, never white */
-  --secondary: var(--key);
-  --secondary-foreground: var(--strong);
-  --muted: var(--raised);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
   --muted-foreground: var(--mute);
-  /* shadcn's "accent" is a hover colour, not the mint. */
-  --accent: var(--hover);
+  --accent: var(--line);
   --accent-foreground: var(--foreground);
   --destructive: var(--del);
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--mint);
+  --ring: var(--blue);
   --radius: 0.75rem;
 }
 
@@ -110,14 +93,14 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-background text-mute;
   }
   ::selection {
-    background: var(--key);
-    color: #f5f6f7;
+    background: var(--blue-dim);
+    color: var(--foreground);
   }
   a,
   button {
@@ -126,38 +109,18 @@
 }
 
 @layer components {
-  /* Very subtle lighter wash at the top of the page. */
-  .page-wash {
-    background-image: radial-gradient(
-      ellipse 60% 100% at 50% 0%,
-      rgb(255 255 255 / 0.06),
-      transparent 72%
-    );
+  .visual-fade {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
   }
 
-  /* Product visuals fade out at the bottom and right so they blend into the page. */
-  .visual-fade {
-    --fade-b: 96px;
-    --fade-r: 56px;
-    overflow: hidden;
-    -webkit-mask-image:
-      linear-gradient(to bottom, #000 calc(100% - var(--fade-b)), transparent),
-      linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent);
-    mask-image:
-      linear-gradient(to bottom, #000 calc(100% - var(--fade-b)), transparent),
-      linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-  }
-  @media (width >= 64rem) {
-    .visual-fade {
-      --fade-b: 140px;
-      --fade-r: 120px;
-    }
+  .dot-grid {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 18px 18px;
   }
 }
 
-/* Hero session: lines appear in order; a tool's dot is mint-deep while it runs, then mint. */
 @keyframes seq-in {
   from {
     opacity: 0;
@@ -171,13 +134,12 @@
 @keyframes seq-dot {
   0%,
   99.9% {
-    background-color: var(--mint-deep);
+    background-color: var(--blue-dim);
   }
   100% {
-    background-color: var(--mint);
+    background-color: var(--blue);
   }
 }
-/* Subtle fade-ins: hero content on load (CSS only), everything else once as it scrolls into view. */
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -188,12 +150,12 @@
     transform: none;
   }
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .fade-in {
     animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both;
   }
-  /* Hidden only when JS is running (html.js is set before paint), so no-JS visitors see everything.
-     RevealObserver adds data-shown once; opacity and transform are compositor-only. */
+  /* Hidden only when JS runs (html.js is set before paint), so no-JS visitors see everything. */
   .js [data-reveal] {
     opacity: 0;
     transform: translateY(16px);
@@ -205,9 +167,6 @@
     opacity: 1;
     transform: none;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
   .seq {
     animation: seq-in 0.35s ease-out var(--d, 0s) both;
   }
