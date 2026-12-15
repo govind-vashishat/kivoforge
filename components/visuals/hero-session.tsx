@@ -6,7 +6,7 @@ const steps = [
   ["read_file", "src/invoice.ts", 1.0, 0.8],
   ["read_file", "src/currency.ts", 1.8, 0.8],
   ["edit_file", "src/currency.ts", 2.6, 1.2],
-  ["run", "bun test", 3.8, 1.6],
+  ["run_bash", "bun test", 3.8, 1.6],
 ] as const;
 
 const diff: DiffLine[] = [

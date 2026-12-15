@@ -11,6 +11,13 @@ import { site } from "@/lib/site";
 
 const footerLink = "text-mute transition-colors hover:text-foreground";
 
+const footerLinks = [
+  { label: "GitHub", href: site.repo },
+  { label: "npm", href: site.npm },
+  { label: "README", href: site.readme },
+  { label: "MIT license", href: site.license },
+];
+
 export default function Home() {
   return (
     <div className="relative isolate flex min-h-full flex-col">
@@ -25,11 +32,11 @@ export default function Home() {
           <Container>
             <p className="fade-in text-center">
               <a
-                href={site.repo}
+                href={site.releases}
                 className="group text-[15px] text-mute transition-colors hover:text-foreground"
               >
-                <span className="mr-3 text-mint">New</span>
-                v0.2 in development <span aria-hidden="true">→</span>
+                <span className="text-mint">{site.version}</span> · Use any model{" "}
+                <span aria-hidden="true">→</span>
               </a>
             </p>
             <h1
@@ -117,19 +124,16 @@ export default function Home() {
         <Container className="flex flex-col gap-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Logo size={18} />
-            <p>Open source under the MIT license.</p>
+            <span className="text-foreground">Kivo</span>
           </div>
-          <ul className="flex items-center gap-6">
-            <li>
-              <a href={site.repo} className={footerLink}>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={site.npm} className={footerLink}>
-                npm
-              </a>
-            </li>
+          <ul className="flex flex-wrap items-center gap-6">
+            {footerLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} className={footerLink}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </Container>
       </footer>

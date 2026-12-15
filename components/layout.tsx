@@ -27,7 +27,7 @@ export function InstallActions({
           View on GitHub
         </a>
       </div>
-      <p className="mt-4 text-center text-sm text-mute">Requires Bun and an OpenAI API key.</p>
+      <p className="mt-4 text-center text-sm text-mute">Needs an API key for OpenAI, Anthropic or DeepSeek.</p>
     </div>
   );
 }
@@ -57,7 +57,7 @@ export function FeatureSection({
           <div className="lg:pt-2">
             <p className="max-w-[48ch] text-[17px] leading-relaxed">{description}</p>
             <a
-              href={site.docs}
+              href={site.readme}
               className="mt-5 inline-block text-[15px] text-mint transition-colors hover:text-mint-deep"
             >
               Learn more <span aria-hidden="true">→</span>
