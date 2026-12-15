@@ -4,7 +4,6 @@ import {
   Container,
   FeatureGrid,
   FeatureSection,
-  InstallActions,
   PrimaryActions,
   type Feature,
 } from "@/components/layout";
@@ -40,7 +39,7 @@ const features: Feature[] = [
 
 const at = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
-const footerLink ="text-mute transition-colors hover:text-foreground";
+const footerLink = "transition-colors hover:text-mute";
 
 const footerLinks = [
   { label: "GitHub", href: site.repo },
@@ -129,26 +128,32 @@ export default function Home() {
           <Evals />
         </FeatureSection>
 
-        <section id="install" aria-labelledby="install-title" className="py-14 sm:py-24">
-          <Container data-reveal>
+        <section id="install" aria-labelledby="install-title" className="py-24 sm:py-36">
+          <Container data-reveal className="flex flex-col items-center text-center">
             <h2
               id="install-title"
-              className="text-center text-[2rem] leading-[1.1] font-medium tracking-[-0.03em] text-foreground sm:text-5xl"
+              className="max-w-[16ch] text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
             >
               Try Kivo in your next project
             </h2>
-            <InstallActions className="mt-9" />
+            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-balance">
+              Install it with npm, set an API key for OpenAI, Anthropic or DeepSeek, and run{" "}
+              <code className="font-mono text-[0.9em] text-foreground">kivo</code> in your project
+              folder.
+            </p>
+            <CopyInstall className="mt-10" />
+            <PrimaryActions className="mt-6" />
           </Container>
         </section>
       </main>
 
       <footer className="mt-auto border-t border-border">
-        <Container className="flex flex-col gap-5 py-10 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <Logo size={18} />
-            <span className="text-foreground">Kivo</span>
+        <Container className="flex flex-col gap-4 py-8 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2">
+            <Logo size={16} />
+            <span className="text-mute">Kivo</span>
           </div>
-          <ul className="flex flex-wrap items-center gap-6">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {footerLinks.map((link) => (
               <li key={link.label}>
                 <a href={link.href} className={footerLink}>

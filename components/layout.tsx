@@ -1,5 +1,4 @@
 import type { LucideIcon } from "lucide-react";
-import { CopyInstall } from "@/components/copy-install";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -24,26 +23,6 @@ export function PrimaryActions({ className }: { className?: string }) {
       <a href={site.readme} className={cn(buttonVariants({ variant: "outline" }), actionClass)}>
         Read the README
       </a>
-    </div>
-  );
-}
-
-export function InstallActions({
-  className,
-  style,
-}: {
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <div className={className} style={style}>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
-        <CopyInstall />
-        <a href={site.repo} className={buttonVariants({ size: "lg" })}>
-          View on GitHub
-        </a>
-      </div>
-      <p className="mt-4 text-center text-sm text-mute">Needs an API key for OpenAI, Anthropic or DeepSeek.</p>
     </div>
   );
 }
