@@ -10,8 +10,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-export function CopyInstall() {
+export function CopyInstall({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -27,7 +28,12 @@ export function CopyInstall() {
   }
 
   return (
-    <div className="flex h-11 w-fit items-center rounded-xl border border-border bg-surface pl-4 font-mono text-sm">
+    <div
+      className={cn(
+        "flex h-11 w-fit items-center rounded-xl border border-border bg-surface pl-4 font-mono text-sm",
+        className,
+      )}
+    >
       <code className="flex-1 whitespace-nowrap text-strong">
         <span className="text-mute select-none">$ </span>
         {site.install}
