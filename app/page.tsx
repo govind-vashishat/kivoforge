@@ -1,3 +1,4 @@
+import { FileDiff, FileText, FolderSearch, ListChecks } from "lucide-react";
 import { CopyInstall } from "@/components/copy-install";
 import {
   Container,
@@ -17,18 +18,22 @@ import { site } from "@/lib/site";
 const features: Feature[] = [
   {
     title: "Works in your project",
+    icon: FolderSearch,
     text: "Run Kivo from the root of your project. It reads and searches your files before it changes anything.",
   },
   {
     title: "Edits you can review",
+    icon: FileDiff,
     text: "Every change is shown as a diff and waits for your approval. Edits are exact replacements, so one that doesn't match fails instead of landing in the wrong place.",
   },
   {
     title: "Checks its own work",
+    icon: ListChecks,
     text: "Kivo runs your tests, reads the output, and keeps going until the task is done.",
   },
   {
     title: "Follows your AGENTS.md",
+    icon: FileText,
     text: "Kivo reads project instructions from AGENTS.md in the project root: test commands, style rules, folders not to touch. It's the same file other coding agents use.",
   },
 ];
