@@ -1,9 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -3.5 28 28" fill="none">
-  <rect x="-4" y="-3.5" width="28" height="28" rx="6" fill="#000000"/>
-  <path d="M10 0 20 5 10 10 0 5Z" fill="#4FE3B0"/>
-  <path d="M0 5 10 10V13L0 8Z" fill="#2FAE8B"/>
-  <path d="M0 9 10 14V17L0 12Z" fill="#1F7D65"/>
-  <path d="M0 13 10 18V21L0 16Z" fill="#145443"/>
-  <path d="M10 10 20 5V16L10 21Z" fill="#13261F"/>
-  <path d="M12.4 10.6 14.4 12.5 12.4 14.4M15.2 14.6 18.6 12.9" stroke="#4FE3B0" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-84.5 -71.5 800 800" fill="none">
+  <defs>
+    <linearGradient id="top" x1="0" y1="155" x2="631" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B9DBFB"/>
+      <stop offset="0.45" stop-color="#6A9EE8"/>
+      <stop offset="1" stop-color="#3B62B2"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="315" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6C9BD6"/>
+      <stop offset="1" stop-color="#2F5091"/>
+    </linearGradient>
+    <linearGradient id="prompt" x1="387" y1="0" x2="592" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9CC8F7"/>
+      <stop offset="1" stop-color="#5E8FE4"/>
+    </linearGradient>
+  </defs>
+  <rect x="-84.5" y="-71.5" width="800" height="800" rx="176" fill="#0A0A0A"/>
+  <path d="M315 0 631 155 315 312 0 155Z" fill="url(#top)"/>
+  <path d="M0 155 315 312V407L0 250Z" fill="url(#side)"/>
+  <path d="M0 280 315 437V532L0 375Z" fill="url(#side)"/>
+  <path d="M0 405 315 562V657L0 500Z" fill="url(#side)"/>
+  <path d="M315 312 631 155V500L315 657Z" fill="#0B0F17"/>
+  <path d="M390 334 465 390 387 452M480 457 592 402" stroke="url(#prompt)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

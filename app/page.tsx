@@ -75,7 +75,7 @@ export default function Home() {
                 href={site.releases}
                 className="group text-[15px] text-mute transition-colors hover:text-foreground"
               >
-                <span className="text-mint">{site.version}</span> · Use any model{" "}
+                <span className="text-blue">{site.version}</span> · Use any model{" "}
                 <span aria-hidden="true">→</span>
               </a>
             </p>

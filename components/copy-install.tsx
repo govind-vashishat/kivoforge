@@ -27,7 +27,7 @@ export function CopyInstall() {
   }
 
   return (
-    <div className="flex h-11 items-center rounded-[8px] border border-border bg-panel pl-4 sm:w-fit font-mono text-sm">
+    <div className="flex h-11 items-center rounded-[8px] border border-border bg-surface pl-4 sm:w-fit font-mono text-sm">
       <code className="flex-1 whitespace-nowrap text-strong">
         <span className="text-mute select-none">$ </span>
         {site.install}
@@ -41,7 +41,7 @@ export function CopyInstall() {
               size="icon-lg"
               onClick={copy}
               aria-label="Copy install command"
-              className="mx-1 text-mute hover:bg-hover hover:text-foreground"
+              className="mx-1 text-mute hover:bg-border hover:text-foreground"
             />
           }
         >

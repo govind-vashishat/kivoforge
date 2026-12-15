@@ -59,7 +59,7 @@ export function HeroSession() {
             />
           ))}
         </div>
-        <p className="seq mt-6 text-mint" style={at(5.4)}>
+        <p className="seq mt-6 text-blue" style={at(5.4)}>
           ✓ 12 tests passed
         </p>
         <p className="seq mt-6 max-w-[58ch] text-strong" style={at(5.8)}>
@@ -67,13 +67,13 @@ export function HeroSession() {
           exchange rate. Rounding now happens once, after conversion.
         </p>
         <p className="seq mt-6 flex gap-[1ch]" style={at(6.4)}>
-          <span className="text-mint">❯</span>
-          <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-mint" />
+          <span className="text-blue">❯</span>
+          <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-blue" />
         </p>
       </Window>
 
       <div
-        className="seq relative -mt-12 ml-8 w-[620px] overflow-hidden rounded-[12px] border border-border bg-raised shadow-2xl shadow-black/70 sm:ml-24 lg:absolute lg:top-[76px] lg:right-[-40px] lg:mt-0 lg:ml-0 lg:h-[600px] lg:w-[50%]"
+        className="seq relative -mt-12 ml-8 w-[620px] overflow-hidden rounded-[12px] border border-border bg-surface shadow-2xl shadow-black/70 sm:ml-24 lg:absolute lg:top-[76px] lg:right-[-40px] lg:mt-0 lg:ml-0 lg:h-[600px] lg:w-[50%]"
         style={at(3.8)}
       >
         <div className="flex h-11 items-center justify-between border-b border-border px-4">
