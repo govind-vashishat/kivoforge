@@ -123,7 +123,7 @@ export default function Home() {
           number="03"
           label="Evals"
           title="Measured with evals"
-          description="Kivo is tested against six small projects, each with a known bug and a test that checks the fix. Every run records whether it passed, the steps it took, and what it cost."
+          description="Kivo is tested against six small projects with known bugs, from a file that doesn't parse to four tickets in an order fulfillment system. Each has a test that checks the fix, and every run records whether it passed, the steps it took, and what it cost."
           href={`${site.repo}#evaluation`}
         >
           <Evals />
