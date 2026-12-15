@@ -5,9 +5,9 @@ import {
   InstallActions,
   type Feature,
 } from "@/components/layout";
+import { Evals } from "@/components/evals";
 import { Logo } from "@/components/logo";
 import { SiteNav } from "@/components/site-nav";
-import { EvalsVisual } from "@/components/visuals/evals-visual";
 import { HeroSession } from "@/components/visuals/hero-session";
 import { site } from "@/lib/site";
 
@@ -128,9 +128,10 @@ export default function Home() {
         <FeatureSection
           id="evals"
           title="Measured with evals"
-          description="Kivo is tested against small projects that each contain a real bug and a test that checks the fix. Every change is measured: pass rate, steps taken, and tokens used."
+          description="Kivo is tested against six small projects, each with a known bug and a test that checks the fix. Every run records whether it passed, the steps it took, and what it cost."
+          href={`${site.repo}#evaluation`}
         >
-          <EvalsVisual />
+          <Evals />
         </FeatureSection>
 
         <section id="install" aria-labelledby="install-title" className="py-14 sm:py-24">
