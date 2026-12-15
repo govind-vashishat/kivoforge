@@ -12,6 +12,21 @@ export function Container({ className, ...props }: React.ComponentProps<"div">) 
   );
 }
 
+const actionClass = "h-12 rounded-xl px-6 text-[15px]";
+
+export function PrimaryActions({ className }: { className?: string }) {
+  return (
+    <div className={cn("flex flex-wrap justify-center gap-3", className)}>
+      <a href={site.repo} className={cn(buttonVariants(), actionClass)}>
+        View on GitHub
+      </a>
+      <a href={site.readme} className={cn(buttonVariants({ variant: "outline" }), actionClass)}>
+        Read the README
+      </a>
+    </div>
+  );
+}
+
 export function InstallActions({
   className,
   style,

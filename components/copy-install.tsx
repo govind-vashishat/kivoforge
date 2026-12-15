@@ -27,7 +27,7 @@ export function CopyInstall() {
   }
 
   return (
-    <div className="flex h-11 items-center rounded-[8px] border border-border bg-surface pl-4 sm:w-fit font-mono text-sm">
+    <div className="flex h-11 w-fit items-center rounded-xl border border-border bg-surface pl-4 font-mono text-sm">
       <code className="flex-1 whitespace-nowrap text-strong">
         <span className="text-mute select-none">$ </span>
         {site.install}
