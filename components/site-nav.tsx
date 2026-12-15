@@ -14,6 +14,7 @@ function subscribe(onChange: () => void) {
 
 const links = [
   { label: "Features", href: "#features" },
+  { label: "Models", href: "#models" },
   { label: "Evals", href: "#evals" },
   { label: "README", href: site.readme },
 ];
