@@ -66,7 +66,7 @@ export function Prompt({
   style?: React.CSSProperties;
 }) {
   return (
-    <p className={cn("flex gap-[1ch] text-foreground", className)} style={style}>
+    <p className={cn("flex gap-[1ch] font-bold text-foreground", className)} style={style}>
       <span className="text-blue">❯</span>
       <span>{children}</span>
     </p>

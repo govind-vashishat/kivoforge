@@ -17,6 +17,7 @@
   --color-strong: var(--strong);
   --color-mute: var(--mute);
   --color-faint: var(--faint);
+  --color-key: var(--key);
   --color-blue: var(--blue);
   --color-blue-dim: var(--blue-dim);
   --color-brand: var(--brand);
@@ -62,6 +63,7 @@
   --strong: #d4d4d2;
   --mute: #a3a3a0;
   --faint: #6b6b69;
+  --key: #262626;
   --blue: #6a9ee8;
   --blue-dim: #2f5091;
   --brand: #3d6ae0;
