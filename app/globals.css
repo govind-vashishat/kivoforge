@@ -122,13 +122,23 @@
   }
 
   .hero-glow {
-    background: radial-gradient(ellipse 50% 55% at 50% 65%, rgb(47 80 145 / 0.55), transparent 75%);
+    background: radial-gradient(
+      ellipse 50% 45% at 50% 45%,
+      rgb(42 111 251 / 0.2),
+      rgb(122 38 249 / 0.08) 55%,
+      transparent 75%
+    );
   }
 
-  .hero-backdrop {
+  .mac-wallpaper {
     background:
-      linear-gradient(rgb(10 10 10 / 0.5), rgb(10 10 10 / 0.5)),
-      linear-gradient(135deg, #06c4fc, #2a6ffb 50%, #7a26f9);
+      radial-gradient(
+        ellipse 70% 60% at 100% 0%,
+        rgb(42 111 251 / 0.2),
+        rgb(122 38 249 / 0.1) 45%,
+        transparent 75%
+      ),
+      linear-gradient(#111111, #0a0a0a);
   }
 
   .dot-grid {
