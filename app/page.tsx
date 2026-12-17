@@ -97,33 +97,27 @@ export default function Home() {
 
         <FeatureSection
           id="features"
-          number="01"
-          label="Features"
+          label="features"
           title="How Kivo works"
-          description="Kivo reads and edits files in your project, runs shell commands, and uses the results to decide what to do next."
-          href={`${site.repo}#how-it-works`}
+          description="It reads your code, edits files and runs commands, then uses the results to decide what to do next."
         >
           <FeatureGrid items={features} />
         </FeatureSection>
 
         <FeatureSection
           id="models"
-          number="02"
-          label="Models"
+          label="models"
           title="Use any model"
-          description="Kivo works with OpenAI, Anthropic and DeepSeek. Switch models mid-conversation with /model, a picker that shows each model's context window and price from models.dev. The conversation carries over, even across providers, and /reasoning sets the reasoning effort."
-          href={`${site.repo}#choosing-a-model`}
+          description="OpenAI, Anthropic or DeepSeek. Switch with /model and the conversation carries over, even across providers."
         >
           <ModelsVisual />
         </FeatureSection>
 
         <FeatureSection
           id="evals"
-          number="03"
-          label="Evals"
+          label="evals"
           title="Measured with evals"
-          description="Kivo is tested against six small projects with known bugs, from a file that doesn't parse to four tickets in an order fulfillment system. Each has a test that checks the fix, and every run records whether it passed, the steps it took, and what it cost."
-          href={`${site.repo}#evaluation`}
+          description="Six small projects with known bugs, each with a test that checks the fix, run five times on every model."
         >
           <Evals />
         </FeatureSection>
