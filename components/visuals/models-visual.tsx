@@ -64,7 +64,7 @@ export function ModelsVisual() {
           )}
         >
           <p className="flex items-center gap-[1ch] border-b border-border px-5 py-3">
-            <span className="text-blue">❯</span>
+            <span className="text-mint">❯</span>
             <span className="text-foreground">/model</span>
             <span className="h-[1.15em] w-[0.6em] bg-mute" />
           </p>
