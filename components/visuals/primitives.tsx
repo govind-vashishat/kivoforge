@@ -93,7 +93,7 @@ export function ToolLine({
         style={style}
         className={cn("size-1.5 shrink-0 rounded-full bg-blue", dotClassName)}
       />
-      <span className="w-[10ch] shrink-0 text-foreground">{name}</span>
+      <span className="shrink-0 font-bold text-strong">{name}</span>
       <span className="truncate text-mute">{arg}</span>
     </p>
   );

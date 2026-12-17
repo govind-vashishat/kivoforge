@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -20,22 +19,6 @@ export function GitHubButton({ className }: { className?: string }) {
     >
       View on GitHub
     </a>
-  );
-}
-
-export type Feature = { title: string; text: string; icon: LucideIcon };
-
-export function FeatureGrid({ items }: { items: Feature[] }) {
-  return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map(({ title, text, icon: Icon }) => (
-        <li key={title} className="rounded-2xl border border-border bg-surface p-6">
-          <Icon className="size-5 text-strong" aria-hidden="true" />
-          <h3 className="mt-6 text-[17px] font-medium text-foreground">{title}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed">{text}</p>
-        </li>
-      ))}
-    </ul>
   );
 }
 
