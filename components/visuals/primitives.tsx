@@ -35,19 +35,17 @@ export function Window({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[18px] border border-border bg-background",
+        "overflow-hidden rounded-xl border border-white/10 bg-background shadow-2xl shadow-black/60",
         className,
       )}
     >
-      <div className="relative flex h-11 items-center border-b border-border px-4">
-        <div className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-border" />
-          <span className="size-2.5 rounded-full bg-border" />
-          <span className="size-2.5 rounded-full bg-border" />
+      <div className="relative flex h-9 items-center border-b border-border bg-surface px-3.5">
+        <div className="flex gap-2">
+          <span className="size-3 rounded-full bg-[#ff5f57]" />
+          <span className="size-3 rounded-full bg-[#febc2e]" />
+          <span className="size-3 rounded-full bg-[#28c840]" />
         </div>
-        <p className="absolute inset-x-0 text-center font-mono text-xs text-faint">
-          {title}
-        </p>
+        <p className="absolute inset-x-0 text-center text-xs font-medium text-mute">{title}</p>
       </div>
       <div className={cn("font-mono text-xs leading-6 sm:text-[13px]", bodyClassName)}>
         {children}

@@ -55,8 +55,7 @@ export function HeroSession() {
       >
         <div className="hero-backdrop rounded-[18px] px-3 pt-6 sm:px-10 sm:pt-12 lg:px-16 lg:pt-16">
           <Window
-            title="~/projects/invoices"
-            className="shadow-xl shadow-black/30"
+            title="kivo — ~/projects/invoices"
             bodyClassName="px-5 pt-6 pb-16 sm:px-8 sm:pt-8"
           >
             <KivoBanner cwd="~/projects/invoices" className="seq mb-6" style={at(0.05)} />
