@@ -1,22 +1,10 @@
-import { DiffStat, UnifiedDiff, type DiffLine } from "@/components/visuals/code";
+import { BatteryFull, Wifi } from "lucide-react";
+import { UnifiedDiff, type DiffLine } from "@/components/visuals/code";
 import { KivoBanner } from "@/components/visuals/kivo-banner";
 import { Prompt, ToolLine, Visual, Window } from "@/components/visuals/primitives";
-
-// [tool, argument, start (s), run time (s)]
-const steps = [
-  ["read_file", "src/invoice.ts", 1.0, 0.8],
-  ["read_file", "src/currency.ts", 1.8, 0.8],
-  ["edit_file", "src/currency.ts", 2.6, 1.2],
-  ["run_bash", "bun test", 3.8, 1.6],
-] as const;
+import { cn } from "@/lib/utils";
 
 const diff: DiffLine[] = [
-  { t: "ctx", o: 1, n: 1, code: 'import { getRate } from "./rates";' },
-  { t: "ctx", o: 2, n: 2, code: 'import type { Currency } from "./types";' },
-  { t: "ctx", o: 3, n: 3, code: "" },
-  { t: "ctx", o: 4, n: 4, code: "const roundToCents = (value: number) =>" },
-  { t: "ctx", o: 5, n: 5, code: "  Math.round(value * 100) / 100;" },
-  { t: "ctx", o: 6, n: 6, code: "" },
   { t: "ctx", o: 7, n: 7, code: "export function convert(amount: number, from: Currency, to: Currency) {" },
   { t: "ctx", o: 8, n: 8, code: "  if (from === to) return amount;" },
   { t: "ctx", o: 9, n: 9, code: "  const rate = getRate(from, to);" },
@@ -26,72 +14,126 @@ const diff: DiffLine[] = [
   { t: "add", n: 11, code: "  const converted = amount * rate;" },
   { t: "add", n: 12, code: "  return roundToCents(converted);" },
   { t: "ctx", o: 12, n: 13, code: "}" },
-  { t: "ctx", o: 13, n: 14, code: "" },
-  { t: "ctx", o: 14, n: 15, code: "export function convertAll(amounts: number[], from: Currency, to: Currency) {" },
-  { t: "ctx", o: 15, n: 16, code: "  return amounts.map((amount) => convert(amount, from, to));" },
-  { t: "ctx", o: 16, n: 17, code: "}" },
 ];
 
 const at = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
+
+function Tool({ name, arg, start, run }: { name: string; arg: string; start: number; run: number }) {
+  return (
+    <ToolLine
+      name={name}
+      arg={arg}
+      className="seq"
+      dotClassName="seq-dot"
+      style={{ ...at(start), "--run": `${run}s` } as React.CSSProperties}
+    />
+  );
+}
+
+function Key({ children, primary }: { children: string; primary?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "px-[1ch] font-bold",
+        primary ? "bg-blue text-background" : "bg-key text-foreground",
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+const menus = ["File", "Edit", "View", "Window", "Help"];
+
+function MenuBar() {
+  return (
+    <div className="flex h-6 items-center justify-between bg-black/30 px-3 text-[11px] text-foreground sm:h-7 sm:px-4 sm:text-[13px]">
+      <div className="flex items-center gap-3 sm:gap-5">
+        <span className="font-semibold">Terminal</span>
+        {menus.map((menu, i) => (
+          <span key={menu} className={cn("text-strong", i > 1 && "hidden sm:inline")}>
+            {menu}
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center gap-2.5 text-strong sm:gap-4">
+        <Wifi className="size-3 sm:size-3.5" />
+        <BatteryFull className="size-3.5 sm:size-4" />
+        <span>
+          <span className="hidden sm:inline">Wed 17 Dec </span>9:41
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function HeroSession() {
   return (
     <div className="relative">
       <div
         aria-hidden="true"
-        className="hero-glow pointer-events-none absolute inset-x-0 -top-32 -z-10 h-80"
+        className="hero-glow pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[70%] sm:-inset-x-6"
       />
       <Visual
-        label="A Kivo session in a terminal: after the startup banner, Kivo reads two files, edits src/currency.ts, runs the tests, and reports that 12 tests passed. A panel beside it shows the diff."
-        className="rounded-[24px] border border-border bg-surface p-1.5 sm:p-2"
+        label="A Mac desktop with a Kivo session in a terminal window: the startup banner, the task, two files read, the proposed diff to src/currency.ts with an approval prompt, then the tests passing and Kivo's summary of the fix."
+        className="rounded-[22px] border border-white/10 bg-[#050505] p-1.5 sm:rounded-[32px] sm:p-2.5"
       >
-        <div className="hero-backdrop rounded-[18px] px-3 pt-6 sm:px-10 sm:pt-12 lg:px-16 lg:pt-16">
-          <Window
-            title="~/projects/invoices"
-            className="shadow-xl shadow-black/30"
-            bodyClassName="grid gap-8 px-5 pt-6 pb-16 sm:px-8 sm:pt-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10 lg:pr-0 lg:pb-24"
-          >
-            <div className="min-w-0">
-              <KivoBanner cwd="~/projects/invoices" className="seq mb-8" style={at(0.05)} />
-              <Prompt className="seq" style={at(0.2)}>
+        <div className="mac-wallpaper overflow-hidden rounded-[16px] sm:rounded-[24px]">
+          <MenuBar />
+          <div className="flex justify-center px-2 pt-5 sm:px-8 sm:pt-10 lg:pt-14">
+            <Window
+              title="kivo — ~/projects/invoices"
+              className="w-full sm:w-[85%] lg:w-[65%]"
+              bodyClassName="px-4 pt-5 pb-16 sm:px-7 sm:pt-7"
+            >
+              <KivoBanner cwd="~/projects/invoices" className="seq mb-6" style={at(0.05)} />
+              <Prompt className="seq" style={at(0.3)}>
                 fix the failing currency conversion test
               </Prompt>
-              <div className="mt-6">
-                {steps.map(([name, arg, start, run], i) => (
-                  <ToolLine
-                    key={i}
-                    name={name}
-                    arg={arg}
-                    className="seq"
-                    dotClassName="seq-dot"
-                    style={{ ...at(start), "--run": `${run}s` } as React.CSSProperties}
-                  />
-                ))}
+
+              <div className="mt-5">
+                <Tool name="read_file" arg="src/invoice.ts" start={0.8} run={0.6} />
+                <Tool name="read_file" arg="src/currency.ts" start={1.4} run={0.6} />
               </div>
-              <p className="seq mt-6 text-add" style={at(5.4)}>
+
+              <div className="seq mt-5" style={at(2)}>
+                <p>
+                  <span className="text-strong">Changed 1 file</span>{" "}
+                  <span className="text-add">+3</span> <span className="text-del">−2</span>
+                </p>
+                <p className="text-mute">src/currency.ts</p>
+                <div className="overflow-hidden">
+                  <UnifiedDiff lines={diff} />
+                </div>
+              </div>
+
+              <p className="seq mt-3 flex flex-wrap items-center gap-x-[1ch]" style={at(2.6)}>
+                <span className="mr-[1ch] font-bold text-foreground">Apply this change?</span>
+                <Key primary>y</Key>
+                <span className="text-mute">yes</span>
+                <Key>n</Key>
+                <span className="text-mute">no</span>
+                <Key>a</Key>
+                <span className="text-mute">yes to all</span>
+              </p>
+
+              <div className="mt-5">
+                <Tool name="edit_file" arg="src/currency.ts" start={3.2} run={0.4} />
+                <Tool name="bash" arg="bun test" start={3.6} run={1.2} />
+              </div>
+              <p className="seq mt-2 pl-[2ch] text-add" style={at(4.8)}>
                 ✓ 12 tests passed
               </p>
-              <p className="seq mt-6 max-w-[52ch] text-strong" style={at(5.8)}>
-                Fixed rounding in convert(): amounts were rounded before applying the
-                exchange rate. Rounding now happens once, after conversion.
+              <p className="seq mt-5 max-w-[60ch] text-strong" style={at(5.2)}>
+                Fixed rounding in convert(): amounts were rounded before applying the exchange
+                rate. Rounding now happens once, after conversion.
               </p>
-              <p className="seq mt-6 flex gap-[1ch]" style={at(6.4)}>
-                <span className="text-blue">❯</span>
-                <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-mute" />
+              <p className="seq mt-5 flex gap-[1ch]" style={at(5.8)}>
+                <span className="font-bold text-blue">❯</span>
+                <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-foreground" />
               </p>
-            </div>
-
-            <div
-              className="seq min-w-0 overflow-hidden rounded-xl border border-border bg-surface lg:rounded-r-none lg:border-r-0"
-              style={at(3.8)}
-            >
-              <div className="flex h-11 items-center gap-4 border-b border-border px-4">
-                <p className="text-strong">src/currency.ts</p>
-                <DiffStat added={3} removed={2} />
-              </div>
-              <UnifiedDiff lines={diff} />
-            </div>
-          </Window>
+            </Window>
+          </div>
         </div>
       </Visual>
     </div>

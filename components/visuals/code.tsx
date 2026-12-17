@@ -63,12 +63,3 @@ export function UnifiedDiff({ lines }: { lines: DiffLine[] }) {
     </div>
   );
 }
-
-export function DiffStat({ added, removed }: { added: number; removed: number }) {
-  return (
-    <span className="font-mono text-xs">
-      <span className="text-add">+{added}</span>{" "}
-      <span className="text-del">−{removed}</span>
-    </span>
-  );
-}
