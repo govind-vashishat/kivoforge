@@ -50,7 +50,7 @@ export default function Home() {
             </div>
           </Container>
           <Container>
-            <div className="fade-in mt-16 sm:mt-20" style={at(0.36)}>
+            <div className="fade-in mt-12 sm:mt-14" style={at(0.36)}>
               <HeroSession />
             </div>
           </Container>
