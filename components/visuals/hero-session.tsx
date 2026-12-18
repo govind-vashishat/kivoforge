@@ -35,7 +35,7 @@ function Key({ children, primary }: { children: string; primary?: boolean }) {
     <span
       className={cn(
         "px-[1ch] font-bold",
-        primary ? "bg-blue text-background" : "bg-key text-foreground",
+        primary ? "bg-mint text-background" : "bg-key text-foreground",
       )}
     >
       {children}
@@ -129,7 +129,7 @@ export function HeroSession() {
                 rate. Rounding now happens once, after conversion.
               </p>
               <p className="seq mt-5 flex gap-[1ch]" style={at(5.8)}>
-                <span className="font-bold text-blue">❯</span>
+                <span className="font-bold text-mint">❯</span>
                 <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-foreground" />
               </p>
             </Window>

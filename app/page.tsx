@@ -31,7 +31,7 @@ export default function Home() {
               href={site.releases}
               className="fade-in flex items-center gap-2.5 text-[15px] text-mute transition-colors hover:text-foreground"
             >
-              <span className="size-1.5 rounded-full bg-blue" aria-hidden="true" />
+              <span className="size-1.5 rounded-full bg-mint" aria-hidden="true" />
               <span className="font-mono text-foreground">{site.version}</span>
               <span className="h-3.5 w-px bg-border" aria-hidden="true" />
               Use any model

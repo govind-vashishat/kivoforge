@@ -39,7 +39,7 @@ export function FeatureSection({
     <section id={id} aria-labelledby={`${id}-title`} className="py-20 sm:py-28">
       <Container>
         <div data-reveal>
-          <p className="font-mono text-sm text-blue">❯ {label}</p>
+          <p className="font-mono text-sm text-mint">❯ {label}</p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
             <h2
               id={`${id}-title`}

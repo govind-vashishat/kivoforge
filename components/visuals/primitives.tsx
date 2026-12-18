@@ -65,13 +65,13 @@ export function Prompt({
 }) {
   return (
     <p className={cn("flex gap-[1ch] font-bold text-foreground", className)} style={style}>
-      <span className="text-blue">❯</span>
+      <span className="text-mint">❯</span>
       <span>{children}</span>
     </p>
   );
 }
 
-/** One tool call. The dot is blue when done and dim blue while still running, as in the CLI. */
+/** One tool call. The dot is mint when done and dim mint while still running, as in the CLI. */
 export function ToolLine({
   name,
   arg,
@@ -89,7 +89,7 @@ export function ToolLine({
     <p className={cn("flex items-center gap-[1ch]", className)} style={style}>
       <span
         style={style}
-        className={cn("size-1.5 shrink-0 rounded-full bg-blue", dotClassName)}
+        className={cn("size-1.5 shrink-0 rounded-full bg-mint", dotClassName)}
       />
       <span className="shrink-0 font-bold text-strong">{name}</span>
       <span className="truncate text-mute">{arg}</span>
