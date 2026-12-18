@@ -27,20 +27,10 @@ export default function Home() {
       <main id="top">
         <section aria-labelledby="hero-title" className="pt-20 pb-16 sm:pt-28 sm:pb-24">
           <Container className="flex flex-col items-center text-center">
-            <a
-              href={site.releases}
-              className="fade-in flex items-center gap-2.5 text-[15px] text-mute transition-colors hover:text-foreground"
-            >
-              <span className="size-1.5 rounded-full bg-mint" aria-hidden="true" />
-              <span className="font-mono text-foreground">{site.version}</span>
-              <span className="h-3.5 w-px bg-border" aria-hidden="true" />
-              Use any model
-              <span aria-hidden="true">→</span>
-            </a>
             <h1
               id="hero-title"
-              style={at(0.08)}
-              className="fade-in mt-7 max-w-[14ch] text-[2.75rem] leading-[1] font-medium tracking-[-0.045em] text-balance text-foreground sm:text-6xl lg:text-[5.25rem]"
+              style={at(0)}
+              className="fade-in max-w-[14ch] text-[2.5rem] leading-[1.02] font-medium tracking-[-0.045em] text-balance text-foreground sm:text-[3.5rem] lg:text-[4.5rem]"
             >
               The open-source coding agent for your terminal
             </h1>
