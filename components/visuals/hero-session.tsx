@@ -1,7 +1,7 @@
 import { BatteryFull, Wifi } from "lucide-react";
 import { UnifiedDiff, type DiffLine } from "@/components/visuals/code";
 import { KivoBanner } from "@/components/visuals/kivo-banner";
-import { Prompt, ToolLine, Visual, Window } from "@/components/visuals/primitives";
+import { Key, Prompt, ToolLine, Visual, Window } from "@/components/visuals/primitives";
 import { cn } from "@/lib/utils";
 
 const diff: DiffLine[] = [
@@ -27,19 +27,6 @@ function Tool({ name, arg, start, run }: { name: string; arg: string; start: num
       dotClassName="seq-dot"
       style={{ ...at(start), "--run": `${run}s` } as React.CSSProperties}
     />
-  );
-}
-
-function Key({ children, primary }: { children: string; primary?: boolean }) {
-  return (
-    <span
-      className={cn(
-        "px-[1ch] font-bold",
-        primary ? "bg-mint text-background" : "bg-key text-foreground",
-      )}
-    >
-      {children}
-    </span>
   );
 }
 

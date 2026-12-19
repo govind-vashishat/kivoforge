@@ -96,3 +96,17 @@ export function ToolLine({
     </p>
   );
 }
+
+/** A key in the approval prompt: y is mint, n and a are grey. */
+export function Key({ children, primary }: { children: string; primary?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "px-[1ch] font-bold",
+        primary ? "bg-mint text-background" : "bg-key text-foreground",
+      )}
+    >
+      {children}
+    </span>
+  );
+}
