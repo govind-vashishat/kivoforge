@@ -1,16 +1,40 @@
-import { ToolLine } from "@/components/visuals/primitives";
+import { FileText } from "lucide-react";
+import { Key, ToolLine } from "@/components/visuals/primitives";
 import { cn } from "@/lib/utils";
+
+function Card({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div className="relative w-[248px]">
+      <div className="absolute inset-x-6 -top-4 h-full rounded-xl border border-border bg-surface/40" />
+      <div className="absolute inset-x-3 -top-2 h-full rounded-xl border border-border bg-surface/70" />
+      <div className="relative rounded-xl border border-border bg-surface shadow-2xl shadow-black/60">
+        <div className="flex h-9 items-center gap-2 border-b border-border px-3.5 text-strong">
+          {title}
+        </div>
+        <div className="flex flex-col gap-0.5 px-3.5 py-3">{children}</div>
+      </div>
+    </div>
+  );
+}
 
 function DiffRow({ type, line, code }: { type: "add" | "del"; line: number; code: string }) {
   const add = type === "add";
   return (
-    <p className={cn("flex whitespace-pre", add ? "bg-add-bg" : "bg-del-bg")}>
-      <span className="w-[3ch] text-right text-faint">{add ? "" : line}</span>
-      <span className="w-[4ch] text-right text-faint">{add ? line : ""}</span>
+    <p className={cn("-mx-3.5 flex px-3.5 whitespace-pre", add ? "bg-add-bg" : "bg-del-bg")}>
+      <span className="w-[3ch] text-right text-faint">{line}</span>
       <span className={cn("w-[3ch] text-center", add ? "text-add" : "text-del")}>
         {add ? "+" : "−"}
       </span>
       <span className="text-strong">{code}</span>
+    </p>
+  );
+}
+
+function Pass({ children }: { children: string }) {
+  return (
+    <p>
+      <span className="text-add">✓ </span>
+      <span className="text-mute">{children}</span>
     </p>
   );
 }
@@ -28,42 +52,67 @@ const features = [
   {
     title: "Works in your project",
     text: "It reads and searches your files before it changes anything.",
-    snippet: (
-      <>
+    visual: (
+      <Card title="~/projects/invoices">
         <ToolLine name="read_file" arg="src/invoice.ts" />
         <ToolLine name="read_file" arg="src/currency.ts" />
-      </>
+        <ToolLine name="read_file" arg="src/rates.ts" />
+        <ToolLine name="read_file" arg="src/types.ts" />
+      </Card>
     ),
   },
   {
     title: "Edits you can review",
     text: "Every change is shown as a diff and waits for your approval.",
-    snippet: (
-      <>
+    visual: (
+      <Card
+        title={
+          <>
+            src/invoice.ts
+            <span className="ml-auto text-add">+1</span>
+            <span className="text-del">−1</span>
+          </>
+        }
+      >
         <DiffRow type="del" line={12} code="return total;" />
         <DiffRow type="add" line={12} code="return round(total);" />
-      </>
+        <p className="mt-3 flex gap-[1ch]">
+          <Key primary>y</Key>
+          <Key>n</Key>
+          <Key>a</Key>
+        </p>
+      </Card>
     ),
   },
   {
     title: "Checks its own work",
     text: "It runs your tests, reads the output and keeps going until the task is done.",
-    snippet: (
-      <>
-        <ToolLine name="bash" arg="bun test" />
-        <p className="pl-[2ch] text-add">✓ 12 tests passed</p>
-      </>
+    visual: (
+      <Card title={<ToolLine name="bash" arg="bun test" />}>
+        <Pass>src/invoice.test.ts</Pass>
+        <Pass>src/currency.test.ts</Pass>
+        <Pass>src/rates.test.ts</Pass>
+        <p className="mt-2 text-add">12 tests passed</p>
+      </Card>
     ),
   },
   {
     title: "Follows your AGENTS.md",
     text: "It reads your project's instructions from AGENTS.md, the file other coding agents use too.",
-    snippet: (
-      <>
+    visual: (
+      <Card
+        title={
+          <>
+            <FileText className="size-3.5 text-mint" />
+            AGENTS.md
+          </>
+        }
+      >
         <AgentsLine>Run tests with bun test</AgentsLine>
         <AgentsLine>Use named exports</AgentsLine>
         <AgentsLine>{"Don't touch migrations/"}</AgentsLine>
-      </>
+        <AgentsLine>Keep functions small</AgentsLine>
+      </Card>
     ),
   },
 ];
@@ -74,15 +123,15 @@ export function Features() {
       {features.map((feature) => (
         <li
           key={feature.title}
-          className="flex flex-col border-border not-first:border-t sm:nth-2:border-t-0 sm:even:border-l xl:not-first:border-t-0 xl:not-first:border-l"
+          className="border-border not-first:border-t sm:nth-2:border-t-0 sm:even:border-l xl:not-first:border-t-0 xl:not-first:border-l"
         >
           <div
             aria-hidden="true"
-            className="flex h-52 flex-col justify-center gap-0.5 overflow-hidden px-6 font-mono text-xs leading-5 whitespace-nowrap sm:h-60"
+            className="flex h-60 items-start justify-center overflow-hidden px-6 pt-14 font-mono text-[11px] leading-5 whitespace-nowrap select-none [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:h-64"
           >
-            {feature.snippet}
+            {feature.visual}
           </div>
-          <p className="mt-auto px-6 pb-7 text-[17px] leading-snug text-balance">
+          <p className="px-6 pt-2 pb-7 text-[17px] leading-snug text-balance">
             <span className="font-medium text-foreground">{feature.title}.</span> {feature.text}
           </p>
         </li>
