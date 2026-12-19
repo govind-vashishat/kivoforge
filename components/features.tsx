@@ -70,17 +70,21 @@ const features = [
 
 export function Features() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <ul className="grid overflow-hidden rounded-2xl border border-border sm:grid-cols-2 xl:grid-cols-4">
       {features.map((feature) => (
-        <li key={feature.title} className="rounded-2xl border border-border bg-surface p-5">
+        <li
+          key={feature.title}
+          className="flex flex-col border-border not-first:border-t sm:nth-2:border-t-0 sm:even:border-l xl:not-first:border-t-0 xl:not-first:border-l"
+        >
           <div
             aria-hidden="true"
-            className="flex h-[104px] flex-col justify-center gap-0.5 overflow-hidden rounded-xl border border-border bg-background px-4 font-mono text-xs leading-5 whitespace-nowrap xl:text-[11px]"
+            className="flex h-52 flex-col justify-center gap-0.5 overflow-hidden px-6 font-mono text-xs leading-5 whitespace-nowrap sm:h-60"
           >
             {feature.snippet}
           </div>
-          <h3 className="mt-5 text-[17px] font-medium text-foreground">{feature.title}</h3>
-          <p className="mt-1.5 text-[15px] leading-relaxed">{feature.text}</p>
+          <p className="mt-auto px-6 pb-7 text-[17px] leading-snug text-balance">
+            <span className="font-medium text-foreground">{feature.title}.</span> {feature.text}
+          </p>
         </li>
       ))}
     </ul>
