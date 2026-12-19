@@ -1,17 +1,39 @@
 import {
   BatteryFull,
+  Check,
   CircleCheck,
   CircleDot,
+  FileCode,
+  Files,
   Folder,
   FolderOpen,
+  Maximize2,
   Plus,
   Search,
+  SquareTerminal,
   Wifi,
 } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { UnifiedDiff, type DiffLine } from "@/components/visuals/code";
 import { KivoBanner } from "@/components/visuals/kivo-banner";
 import { Key, Prompt, ToolLine, Visual } from "@/components/visuals/primitives";
 import { cn } from "@/lib/utils";
+
+const diff: DiffLine[] = [
+  { t: "ctx", o: 7, n: 7, code: "export function convert(amount: number, from: Currency, to: Currency) {" },
+  { t: "ctx", o: 8, n: 8, code: "  if (from === to) return amount;" },
+  { t: "ctx", o: 9, n: 9, code: "  const rate = getRate(from, to);" },
+  { t: "del", o: 10, code: "  const rounded = roundToCents(amount);" },
+  { t: "del", o: 11, code: "  return rounded * rate;" },
+  { t: "add", n: 10, code: "  // Round once, after conversion." },
+  { t: "add", n: 11, code: "  const converted = amount * rate;" },
+  { t: "add", n: 12, code: "  return roundToCents(converted);" },
+  { t: "ctx", o: 12, n: 13, code: "}" },
+  { t: "ctx", o: 13, n: 14, code: "" },
+  { t: "ctx", o: 14, n: 15, code: "export function convertAll(amounts: number[], from: Currency, to: Currency) {" },
+  { t: "ctx", o: 15, n: 16, code: "  return amounts.map((amount) => convert(amount, from, to));" },
+  { t: "ctx", o: 16, n: 17, code: "}" },
+];
 
 const at = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
 
@@ -24,6 +46,14 @@ function Tool({ name, arg, start, run }: { name: string; arg: string; start: num
       dotClassName="seq-dot"
       style={{ ...at(start), "--run": `${run}s` } as React.CSSProperties}
     />
+  );
+}
+
+function Stat() {
+  return (
+    <span className="font-mono">
+      <span className="text-add">+3</span> <span className="text-del">−2</span>
+    </span>
   );
 }
 
@@ -102,7 +132,7 @@ function SideItem({
 
 function Sidebar() {
   return (
-    <aside className="hidden border-r border-white/[0.06] bg-graphite px-3 text-[13px] lg:block">
+    <aside className="hidden border-r border-white/[0.06] bg-graphite px-3 text-[13px] xl:block">
       <div className="flex h-12 items-center gap-2.5 px-2.5">
         <Logo size={16} />
         <span className="font-medium text-foreground">Kivo</span>
@@ -198,6 +228,76 @@ function SessionPanel() {
   );
 }
 
+const tests = ["src/currency.test.ts", "src/invoice.test.ts", "src/rates.test.ts"];
+
+function DiffPanel() {
+  return (
+    <section className="hidden min-w-0 border-l border-white/[0.06] bg-panel lg:block">
+      <header className="flex h-12 items-center gap-1.5 border-b border-white/[0.06] px-3 text-[12px]">
+        <span className="flex h-7 items-center gap-2 rounded-lg bg-pill px-2.5 text-foreground">
+          <FileCode className="size-3.5 text-mint" />
+          Diff
+          <Stat />
+        </span>
+        <span className="flex h-7 items-center gap-2 px-2.5 text-mute">
+          <SquareTerminal className="size-3.5" />
+          Terminal
+        </span>
+        <span className="flex h-7 items-center gap-2 px-2.5 text-mute">
+          <Files className="size-3.5" />
+          Files
+        </span>
+        <Maximize2 className="mr-1.5 ml-auto size-3.5 text-faint" />
+      </header>
+
+      <div className="px-5 pt-5 pb-20">
+        <p className="text-[15px] font-medium text-foreground">Round once, after conversion</p>
+        <p className="mt-1 font-mono text-[11px] text-faint">~/projects/invoices · src/currency.ts</p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Pill>
+            <Check className="size-3 text-add" />
+            12 tests passed
+          </Pill>
+          <Pill>
+            <CircleCheck className="size-3 text-mint" />
+            Approved
+          </Pill>
+          <Pill>
+            1 file
+            <Stat />
+          </Pill>
+        </div>
+
+        <div className="mt-5 overflow-hidden rounded-xl border border-white/[0.06] bg-graphite">
+          <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3.5 font-mono text-[11px]">
+            <span className="text-strong">src/currency.ts</span>
+            <Stat />
+          </div>
+          <div className="overflow-hidden font-mono text-[11px] leading-[22px]">
+            <UnifiedDiff lines={diff} />
+          </div>
+        </div>
+
+        <div className="mt-3 overflow-hidden rounded-xl border border-white/[0.06] bg-graphite font-mono text-[11px] leading-[22px]">
+          <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3.5">
+            <span className="text-strong">bun test</span>
+            <span className="text-add">12 passed</span>
+          </div>
+          <div className="px-3.5 py-2">
+            {tests.map((test) => (
+              <p key={test}>
+                <span className="text-add">✓ </span>
+                <span className="text-mute">{test}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function HeroSession() {
   return (
     <div className="relative">
@@ -206,14 +306,15 @@ export function HeroSession() {
         className="hero-glow pointer-events-none absolute inset-x-0 -top-28 -z-10 h-[80%] sm:-inset-x-6"
       />
       <Visual
-        label="The Kivo app: a session where Kivo reads two files, proposes a change to src/currency.ts and waits for approval, then runs the tests and reports that 12 tests passed."
+        label="The Kivo app: a sidebar of recent sessions, a session where Kivo reads two files, proposes a change to src/currency.ts and waits for approval, then runs the tests and reports that 12 tests passed, and a panel with the diff."
         className="relative rounded-[18px] border border-white/[0.08] bg-graphite sm:rounded-[22px]"
       >
         <div className="frame-light absolute inset-x-10 top-0 h-px sm:inset-x-24" />
         <MenuBar />
-        <div className="grid lg:grid-cols-[232px_minmax(0,1fr)]">
+        <div className="grid lg:grid-cols-2 xl:grid-cols-[232px_minmax(0,1fr)_minmax(0,1fr)]">
           <Sidebar />
           <SessionPanel />
+          <DiffPanel />
         </div>
       </Visual>
     </div>
