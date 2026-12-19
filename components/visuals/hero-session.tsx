@@ -1,4 +1,14 @@
-import { BatteryFull, Wifi } from "lucide-react";
+import {
+  BatteryFull,
+  CircleCheck,
+  CircleDot,
+  Folder,
+  FolderOpen,
+  Plus,
+  Search,
+  Wifi,
+} from "lucide-react";
+import { Logo } from "@/components/logo";
 import { KivoBanner } from "@/components/visuals/kivo-banner";
 import { Key, Prompt, ToolLine, Visual } from "@/components/visuals/primitives";
 import { cn } from "@/lib/utils";
@@ -51,6 +61,77 @@ function MenuBar() {
         </span>
       </div>
     </div>
+  );
+}
+
+const sessions = [
+  "Add VAT to invoice totals",
+  "Handle partial refunds",
+  "Update the rates fixture",
+  "Rename invoice fields",
+  "Test empty invoices",
+];
+
+const projects = ["api", "web"];
+
+function SideLabel({ children }: { children: string }) {
+  return <p className="px-2.5 pt-5 pb-1.5 text-[11px] text-faint">{children}</p>;
+}
+
+function SideItem({
+  icon: Icon,
+  active,
+  children,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  active?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <p
+      className={cn(
+        "flex h-8 items-center gap-2.5 rounded-lg px-2.5",
+        active ? "bg-pill text-foreground" : "text-mute",
+      )}
+    >
+      <Icon className={cn("size-3.5 shrink-0", active ? "text-mint" : "text-faint")} />
+      <span className="truncate">{children}</span>
+    </p>
+  );
+}
+
+function Sidebar() {
+  return (
+    <aside className="hidden border-r border-white/[0.06] bg-graphite px-3 text-[13px] lg:block">
+      <div className="flex h-12 items-center gap-2.5 px-2.5">
+        <Logo size={16} />
+        <span className="font-medium text-foreground">Kivo</span>
+        <Search className="ml-auto size-3.5 text-mute" />
+        <span className="grid size-6 place-items-center rounded-full border border-white/[0.06] bg-pill">
+          <Plus className="size-3.5 text-strong" />
+        </span>
+      </div>
+
+      <SideLabel>Sessions</SideLabel>
+      <SideItem icon={CircleDot} active>
+        Fix the failing currency test
+      </SideItem>
+      {sessions.map((session) => (
+        <SideItem key={session} icon={CircleCheck}>
+          {session}
+        </SideItem>
+      ))}
+
+      <SideLabel>Projects</SideLabel>
+      <SideItem icon={FolderOpen}>
+        <span className="text-foreground">invoices</span>
+      </SideItem>
+      {projects.map((project) => (
+        <SideItem key={project} icon={Folder}>
+          {project}
+        </SideItem>
+      ))}
+    </aside>
   );
 }
 
@@ -130,7 +211,8 @@ export function HeroSession() {
       >
         <div className="frame-light absolute inset-x-10 top-0 h-px sm:inset-x-24" />
         <MenuBar />
-        <div className="grid">
+        <div className="grid lg:grid-cols-[232px_minmax(0,1fr)]">
+          <Sidebar />
           <SessionPanel />
         </div>
       </Visual>
