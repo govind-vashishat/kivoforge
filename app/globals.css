@@ -18,6 +18,9 @@
   --color-mute: var(--mute);
   --color-faint: var(--faint);
   --color-key: var(--key);
+  --color-graphite: var(--graphite);
+  --color-panel: var(--panel);
+  --color-pill: var(--pill);
   --color-mint: var(--mint);
   --color-mint-dim: var(--mint-dim);
   --color-mint-hover: var(--mint-hover);
@@ -63,6 +66,9 @@
   --mute: #a3a3a0;
   --faint: #6b6b69;
   --key: #262626;
+  --graphite: #0d0e0f;
+  --panel: #0f1011;
+  --pill: #151516;
   --mint: #4fe3b0;
   --mint-dim: #2a8f72;
   --mint-hover: #6febc0;
@@ -121,22 +127,21 @@
 
   .hero-glow {
     background: radial-gradient(
-      ellipse 50% 45% at 50% 45%,
-      rgb(79 227 176 / 0.16),
-      rgb(31 156 120 / 0.08) 55%,
+      ellipse 45% 40% at 50% 40%,
+      rgb(79 227 176 / 0.07),
+      rgb(31 156 120 / 0.03) 55%,
       transparent 75%
     );
   }
 
-  .mac-wallpaper {
-    background:
-      radial-gradient(
-        ellipse 70% 60% at 100% 0%,
-        rgb(79 227 176 / 0.16),
-        rgb(31 156 120 / 0.1) 45%,
-        transparent 75%
-      ),
-      linear-gradient(#111111, #0a0a0a);
+  .frame-light {
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(79 227 176 / 0.35) 30%,
+      rgb(31 156 120 / 0.35) 70%,
+      transparent
+    );
   }
 
   .dot-grid {
