@@ -38,7 +38,7 @@ export function FeatureSection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="py-20 sm:py-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-16 sm:py-24">
       <Container>
         <div data-reveal>
           <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">

@@ -82,20 +82,21 @@ export default function Home() {
           <Evals />
         </FeatureSection>
 
-        <section id="install" aria-labelledby="install-title" className="py-24 sm:py-36">
+        <section id="install" aria-labelledby="install-title" className="py-24 sm:py-32">
           <Container data-reveal className="flex flex-col items-center text-center">
             <h2
               id="install-title"
-              className="max-w-[16ch] text-4xl leading-[1.05] font-medium tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
+              className="text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-5xl"
             >
-              Try Kivo in your next project
+              Try Kivo
+              <span className="block text-mute">in your next project.</span>
             </h2>
-            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-balance">
+            <p className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-balance text-mute">
               Install it with npm, set an API key for OpenAI, Anthropic or DeepSeek, and run{" "}
               <code className="font-mono text-[0.9em] text-foreground">kivo</code> in your project
               folder.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
               <InstallButton />
               <GitHubButton />
             </div>
@@ -104,7 +105,7 @@ export default function Home() {
       </main>
 
       <footer className="mt-auto border-t border-border">
-        <Container className="flex flex-col gap-4 py-8 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-4 py-7 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <Logo size={16} />
             <span className="text-mute">Kivo</span>
