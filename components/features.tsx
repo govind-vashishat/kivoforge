@@ -28,7 +28,7 @@ function FileTree() {
             className={cn(
               "flex w-fit items-center gap-2.5 rounded-lg pr-3",
               file.depth ? "pl-5" : "pl-1",
-              file.read ? cn("my-1 bg-raised text-foreground", lifted) : "text-faint",
+              file.read ? cn("my-1 bg-[#2a2d33] text-foreground", lifted) : "text-faint",
             )}
           >
             {file.dir ? (
@@ -56,7 +56,7 @@ const diff = [
 
 function DiffCard({ className, children }: { className?: string; children?: React.ReactNode }) {
   return (
-    <div className={cn("rounded-2xl border border-white/[0.07] bg-surface", className)}>
+    <div className={cn("rounded-2xl border border-white/[0.07] bg-[#22242a]", className)}>
       <div className="flex h-11 items-center gap-3 border-b border-border px-5 text-mute">
         src/invoice.ts
         <span className="ml-auto text-add">+1</span>
@@ -126,7 +126,7 @@ function TestRun() {
     <div className="relative w-[240px]">
       <p
         className={cn(
-          "mx-auto mb-5 flex h-11 w-fit items-center gap-2.5 rounded-full border border-white/[0.08] bg-raised px-5 text-sm whitespace-nowrap text-foreground",
+          "mx-auto mb-5 flex h-11 w-fit items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#2a2d33] px-5 text-sm whitespace-nowrap text-foreground",
           lifted,
         )}
       >
@@ -156,9 +156,9 @@ const instructions = [
 function AgentsDoc() {
   return (
     <div className="relative w-[min(100%,400px)]">
-      <div className="absolute inset-0 translate-x-6 -translate-y-6 rotate-[4deg] rounded-2xl border border-white/[0.05] bg-panel" />
-      <div className="absolute inset-0 translate-x-3 -translate-y-3 rotate-2 rounded-2xl border border-white/[0.06] bg-surface/70" />
-      <div className={cn("relative rounded-2xl border border-white/[0.07] bg-surface p-6", lifted)}>
+      <div className="absolute inset-0 translate-x-6 -translate-y-6 rotate-[4deg] rounded-2xl border border-white/[0.05] bg-[#1a1c20]" />
+      <div className="absolute inset-0 translate-x-3 -translate-y-3 rotate-2 rounded-2xl border border-white/[0.06] bg-[#1f2126]" />
+      <div className={cn("relative rounded-2xl border border-white/[0.07] bg-[#22242a] p-6", lifted)}>
         <span className="grid size-9 place-items-center rounded-lg bg-[#7f9cb8]/12">
           <FileText className="size-4 text-[#7f9cb8]" />
         </span>
@@ -209,7 +209,7 @@ export function Features() {
         <li
           key={feature.title}
           className={cn(
-            "relative flex flex-col overflow-hidden rounded-3xl border border-white/[0.06] bg-[radial-gradient(ellipse_70%_60%_at_50%_70%,rgb(255_255_255/0.035),transparent_70%),linear-gradient(180deg,#111214,#0b0c0d)] shadow-[inset_0_1px_0_rgb(255_255_255/0.05)] sm:min-h-[480px]",
+            "relative flex flex-col overflow-hidden rounded-3xl border border-white/[0.06] bg-[radial-gradient(ellipse_70%_60%_at_50%_70%,rgb(255_255_255/0.035),transparent_70%),linear-gradient(180deg,#1d1f24,#0d0f12)] shadow-[inset_0_1px_0_rgb(255_255_255/0.05)] sm:min-h-[480px]",
             feature.wide ? "lg:col-span-7" : "lg:col-span-5",
           )}
         >
