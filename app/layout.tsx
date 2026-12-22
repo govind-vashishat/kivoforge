@@ -20,6 +20,13 @@ const description =
 export const metadata: Metadata = {
   title: "Kivo: the open-source coding agent for your terminal",
   description,
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: "Kivo: the open-source coding agent for your terminal",
     description,
