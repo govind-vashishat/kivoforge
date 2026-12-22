@@ -9,24 +9,24 @@ const providers = [
 ];
 const focused = "anthropic";
 
-// Context windows and prices per million tokens, from models.dev (December 2026).
+// Context windows and $ per million tokens in / out, from models.dev (December 2026).
 const models = [
-  { name: "openai/gpt-6-luna", context: "1.05M", input: "$0.10", output: "$0.50" },
-  { name: "anthropic/claude-sonnet-5-5", context: "1M", input: "$2.00", output: "$10.00" },
-  { name: "anthropic/claude-haiku-5-5", context: "1M", input: "$0.10", output: "$0.50" },
-  { name: "deepseek/deepseek-flash", context: "1.05M", input: "$0.15", output: "$0.60" },
+  { name: "openai/gpt-6-luna", context: "1.05M", price: "$0.1 / $0.5" },
+  { name: "anthropic/claude-sonnet-5-5", context: "1M", price: "$2 / $10" },
+  { name: "anthropic/claude-haiku-5-5", context: "1M", price: "$0.1 / $0.5" },
+  { name: "deepseek/deepseek-flash", context: "1.05M", price: "$0.15 / $0.6" },
 ];
 const selected = 1;
 
 const tile = "flex size-16 shrink-0 items-center justify-center rounded-2xl border border-border sm:size-[72px]";
 const cols =
-  "grid grid-cols-[minmax(0,1fr)_6ch_7ch] items-center gap-x-4 px-5 sm:grid-cols-[minmax(0,1fr)_7ch_7ch_8ch] sm:gap-x-6";
+  "grid grid-cols-[2ch_minmax(0,1fr)_12ch] items-center gap-x-3 px-5 sm:grid-cols-[2ch_minmax(0,1fr)_5ch_12ch] sm:gap-x-4";
 
 export function ModelsVisual() {
   return (
     <Visual
       fade={false}
-      label="The OpenAI, Anthropic and DeepSeek logos, with Anthropic in focus and a faint tile saying more are coming, next to the /model picker listing four models with their context window and input and output price per million tokens."
+      label="The OpenAI, Anthropic and DeepSeek logos, with Anthropic in focus and a faint tile saying more are coming, next to the model picker listing four models with their context window and price per million tokens in and out."
       className="overflow-hidden rounded-2xl border border-border"
     >
       <div className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
@@ -45,7 +45,7 @@ export function ModelsVisual() {
                     alt={provider.name}
                     width={32}
                     height={32}
-                    className={cn("size-8 grayscale", active ? "brightness-150" : "opacity-30")}
+                    className={cn("size-8", !active && "opacity-30")}
                   />
                 </li>
               );
@@ -58,32 +58,31 @@ export function ModelsVisual() {
         </div>
 
         <div className="border-t border-border bg-panel font-mono text-xs leading-6 sm:text-[13px] lg:border-t-0 lg:border-l">
-          <p className="flex items-center gap-[1ch] border-b border-border px-5 py-3.5">
-            <span className="text-foreground">❯</span>
-            <span className="text-foreground">/model</span>
-            <span className="h-[1.15em] w-[0.6em] bg-mute" />
+          <p className="border-b border-border px-5 py-3.5">
+            <span className="font-bold text-foreground">Pick a model</span>
+            <span className="hidden text-faint sm:inline">
+              {"  "}type to filter · ↑↓ move · enter select · esc cancel
+            </span>
           </p>
-          <div className={cn(cols, "pt-3 pb-1 text-faint")}>
-            <span>Model</span>
-            <span className="hidden text-right sm:block">Context</span>
-            <span className="text-right">Input</span>
-            <span className="text-right">Output</span>
-          </div>
-          <ul className="pb-2">
+          <p className="flex items-center gap-[1ch] px-5 pt-4 pb-3">
+            <span className="font-bold text-foreground">❯</span>
+            <span className="h-[1.15em] w-[0.6em] bg-foreground" />
+          </p>
+          <ul className="pb-3">
             {models.map((model, i) => (
-              <li
-                key={model.name}
-                className={cn(cols, "py-1.5", i === selected ? "bg-raised text-foreground" : "text-mute")}
-              >
-                <span className="truncate">{model.name}</span>
-                <span className="hidden text-right sm:block">{model.context}</span>
-                <span className="text-right">{model.input}</span>
-                <span className="text-right">{model.output}</span>
+              <li key={model.name} className={cn(cols, "py-1.5", i === selected && "bg-raised")}>
+                <span className="text-foreground">{i === selected ? "❯" : ""}</span>
+                <span className={cn("truncate", i === selected ? "text-foreground" : "text-mute")}>
+                  {model.name}
+                  {i === selected && <span className="ml-[2ch] hidden text-faint sm:inline">current</span>}
+                </span>
+                <span className="hidden text-right text-mute sm:block">{model.context}</span>
+                <span className="text-mute">{model.price}</span>
               </li>
             ))}
           </ul>
           <p className="border-t border-border px-5 py-3.5 text-faint">
-            ↑↓ move · enter switch · esc cancel
+            2 of 4 · context window · $ per M tokens in / out
           </p>
         </div>
       </div>
