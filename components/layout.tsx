@@ -15,7 +15,11 @@ export function GitHubButton({ className }: { className?: string }) {
   return (
     <a
       href={site.repo}
-      className={cn(buttonVariants({ variant: "default" }), "h-12 rounded-xl px-6 text-[15px]", className)}
+      className={cn(
+        buttonVariants({ variant: "outline", size: "lg" }),
+        "h-11 rounded-full px-5 text-[15px]",
+        className,
+      )}
     >
       View on GitHub
     </a>

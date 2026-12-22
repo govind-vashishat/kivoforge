@@ -120,6 +120,15 @@
     mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
   }
 
+  .hero-backdrop {
+    background:
+      radial-gradient(ellipse 60% 55% at 6% -8%, #131416, #0f1012 45%, transparent 72%),
+      radial-gradient(ellipse 55% 70% at 102% 30%, #111214, #0d0e10 50%, transparent 74%),
+      radial-gradient(ellipse 80% 40% at 50% 62%, #0c0d0f, transparent 70%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+
   .dot-grid {
     background-image: radial-gradient(var(--line) 1px, transparent 1px);
     background-size: 18px 18px;
