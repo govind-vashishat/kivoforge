@@ -31,13 +31,10 @@ export default function Home() {
             <h1
               id="hero-title"
               style={at(0)}
-              className="fade-in max-w-[20ch] text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-[3.5rem] lg:text-[4.25rem]"
+              className="fade-in max-w-[20ch] text-[2.5rem] lg:max-w-none leading-[1.06] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-[3.5rem] lg:text-[4.25rem]"
             >
               Introducing Kivo
-              <span className="block text-mute">
-                A terminal coding agent <br className="hidden sm:block" />
-                you can read in an afternoon.
-              </span>
+              <span className="block text-mute">A coding agent for your terminal.</span>
             </h1>
             <p
               style={at(0.12)}

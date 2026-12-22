@@ -122,11 +122,13 @@
 
   .hero-backdrop {
     background:
-      radial-gradient(ellipse 60% 55% at 6% -8%, #131416, #0f1012 45%, transparent 72%),
-      radial-gradient(ellipse 55% 70% at 102% 30%, #111214, #0d0e10 50%, transparent 74%),
-      radial-gradient(ellipse 80% 40% at 50% 62%, #0c0d0f, transparent 70%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
-    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+      radial-gradient(ellipse 70% 55% at 0% 0%, #131416, #111214 30%, transparent 65%),
+      radial-gradient(ellipse 45% 75% at 100% 10%, #121315, transparent 70%),
+      radial-gradient(ellipse 110% 70% at 90% 80%, transparent 42%, #0f1012 56%, transparent 72%),
+      radial-gradient(ellipse 120% 75% at 10% 95%, transparent 48%, #0e0f11 60%, transparent 74%),
+      linear-gradient(#0b0c0e, #08090a);
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent);
   }
 
   .frame-light {
