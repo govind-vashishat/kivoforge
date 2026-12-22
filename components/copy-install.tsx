@@ -34,7 +34,7 @@ export function CopyInstall({ className }: { className?: string }) {
         className,
       )}
     >
-      <code className="flex-1 whitespace-nowrap text-strong">
+      <code className="flex-1 whitespace-nowrap text-foreground">
         <span className="text-mute select-none">$ </span>
         {site.install}
       </code>

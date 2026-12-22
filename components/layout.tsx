@@ -15,7 +15,7 @@ export function GitHubButton({ className }: { className?: string }) {
   return (
     <a
       href={site.repo}
-      className={cn(buttonVariants({ variant: "brand" }), "h-12 rounded-xl px-6 text-[15px]", className)}
+      className={cn(buttonVariants({ variant: "default" }), "h-12 rounded-xl px-6 text-[15px]", className)}
     >
       View on GitHub
     </a>
@@ -39,7 +39,7 @@ export function FeatureSection({
     <section id={id} aria-labelledby={`${id}-title`} className="py-20 sm:py-28">
       <Container>
         <div data-reveal>
-          <p className="font-mono text-sm text-mint">❯ {label}</p>
+          <p className="font-mono text-sm text-mute">❯ {label}</p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
             <h2
               id={`${id}-title`}
