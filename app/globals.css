@@ -131,6 +131,16 @@
     mask-image: linear-gradient(to bottom, #000 65%, transparent);
   }
 
+  .frame-glow {
+    background: radial-gradient(
+      ellipse 50% 45% at 50% 50%,
+      rgb(247 248 248 / 0.07),
+      rgb(247 248 248 / 0.02) 55%,
+      transparent 75%
+    );
+    filter: blur(24px);
+  }
+
   .frame-light {
     background: linear-gradient(
       to right,

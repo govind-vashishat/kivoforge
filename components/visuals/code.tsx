@@ -4,7 +4,7 @@ const TOKEN =
   /(\/\/.*$|"[^"]*"|`[^`]*`|\b(?:import|export|from|const|let|return|function|async|await|for|of|while|if|type|true|yield)\b)/g;
 
 /** Greyscale syntax highlighting: keywords brighter, strings and comments dimmer. */
-export function Code({ children }: { children: string }) {
+function Code({ children }: { children: string }) {
   return (
     <>
       {children.split(TOKEN).map((part, i) => {

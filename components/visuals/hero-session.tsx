@@ -275,9 +275,13 @@ function DiffPanel() {
 export function HeroSession() {
   return (
     <div className="relative">
+      <div
+        aria-hidden="true"
+        className="frame-glow pointer-events-none absolute inset-x-0 -top-32 -z-10 h-[420px] sm:-inset-x-8"
+      />
       <Visual
         label="The Kivo app: a sidebar of recent sessions, a session where Kivo reads two files, proposes a change to src/currency.ts and waits for approval, then runs the tests and reports that 12 tests passed, and a panel with the diff."
-        className="relative rounded-[18px] border border-border bg-panel p-1.5 sm:rounded-[22px] sm:p-2"
+        className="relative rounded-[18px] border border-white/[0.07] border-t-white/[0.12] bg-panel p-1.5 shadow-[0_-20px_80px_-20px_rgb(255_255_255/0.06)] sm:rounded-[22px] sm:p-2"
       >
         <div className="frame-light absolute inset-x-10 top-0 h-px sm:inset-x-24" />
         <div className="grid gap-2 lg:grid-cols-2 xl:grid-cols-[232px_minmax(0,1fr)_minmax(0,1fr)]">
