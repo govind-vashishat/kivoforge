@@ -55,7 +55,7 @@ export function UnifiedDiff({ lines }: { lines: DiffLine[] }) {
           <span className={cn("w-[3ch] shrink-0 text-center", signTone[line.t])}>
             {sign[line.t]}
           </span>
-          <span className="text-strong">
+          <span className="text-foreground">
             <Code>{line.code}</Code>
           </span>
         </div>

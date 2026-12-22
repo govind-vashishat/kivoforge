@@ -8,7 +8,7 @@ function Card({ title, children }: { title: React.ReactNode; children: React.Rea
       <div className="absolute inset-x-6 -top-4 h-full rounded-xl border border-border bg-surface/40" />
       <div className="absolute inset-x-3 -top-2 h-full rounded-xl border border-border bg-surface/70" />
       <div className="relative rounded-xl border border-border bg-surface shadow-2xl shadow-black/60">
-        <div className="flex h-9 items-center gap-2 border-b border-border px-3.5 text-strong">
+        <div className="flex h-9 items-center gap-2 border-b border-border px-3.5 text-foreground">
           {title}
         </div>
         <div className="flex flex-col gap-0.5 px-3.5 py-3">{children}</div>
@@ -25,7 +25,7 @@ function DiffRow({ type, line, code }: { type: "add" | "del"; line: number; code
       <span className={cn("w-[3ch] text-center", add ? "text-add" : "text-del")}>
         {add ? "+" : "−"}
       </span>
-      <span className="text-strong">{code}</span>
+      <span className="text-foreground">{code}</span>
     </p>
   );
 }
@@ -43,7 +43,7 @@ function AgentsLine({ children }: { children: string }) {
   return (
     <p>
       <span className="text-faint">- </span>
-      <span className="text-strong">{children}</span>
+      <span className="text-foreground">{children}</span>
     </p>
   );
 }
@@ -103,7 +103,7 @@ const features = [
       <Card
         title={
           <>
-            <FileText className="size-3.5 text-mint" />
+            <FileText className="size-3.5 text-foreground" />
             AGENTS.md
           </>
         }

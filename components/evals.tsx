@@ -45,7 +45,7 @@ export function Evals() {
                   <ModelName model={row.model} />
                 </th>
                 <td className={cn(cell, num, "text-add")}>{row.passed}</td>
-                <td className={cn(cell, num, "text-strong")}>{row.steps}</td>
+                <td className={cn(cell, num, "text-foreground")}>{row.steps}</td>
                 <td className={cn(cell, num, "text-foreground")}>{row.cost}</td>
               </tr>
             ))}

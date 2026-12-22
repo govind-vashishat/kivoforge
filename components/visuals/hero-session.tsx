@@ -61,7 +61,7 @@ function Pill({ className, children }: { className?: string; children: React.Rea
   return (
     <span
       className={cn(
-        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-white/[0.06] bg-pill px-2.5 font-sans text-[11px] whitespace-nowrap text-strong",
+        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-white/[0.06] bg-surface px-2.5 font-sans text-[11px] whitespace-nowrap text-foreground",
         className,
       )}
     >
@@ -78,12 +78,12 @@ function MenuBar() {
       <div className="flex items-center gap-3 sm:gap-5">
         <span className="font-semibold">Kivo</span>
         {menus.map((menu, i) => (
-          <span key={menu} className={cn("text-strong", i > 1 && "hidden sm:inline")}>
+          <span key={menu} className={cn("text-foreground", i > 1 && "hidden sm:inline")}>
             {menu}
           </span>
         ))}
       </div>
-      <div className="flex items-center gap-2.5 text-strong sm:gap-4">
+      <div className="flex items-center gap-2.5 text-foreground sm:gap-4">
         <Wifi className="size-3 sm:size-3.5" />
         <BatteryFull className="size-3.5 sm:size-4" />
         <span>
@@ -121,10 +121,10 @@ function SideItem({
     <p
       className={cn(
         "flex h-8 items-center gap-2.5 rounded-lg px-2.5",
-        active ? "bg-pill text-foreground" : "text-mute",
+        active ? "bg-surface text-foreground" : "text-mute",
       )}
     >
-      <Icon className={cn("size-3.5 shrink-0", active ? "text-mint" : "text-faint")} />
+      <Icon className={cn("size-3.5 shrink-0", active ? "text-foreground" : "text-faint")} />
       <span className="truncate">{children}</span>
     </p>
   );
@@ -132,13 +132,13 @@ function SideItem({
 
 function Sidebar() {
   return (
-    <aside className="hidden border-r border-white/[0.06] bg-graphite px-3 text-[13px] xl:block">
+    <aside className="hidden border-r border-white/[0.06] bg-panel px-3 text-[13px] xl:block">
       <div className="flex h-12 items-center gap-2.5 px-2.5">
         <Logo size={16} />
         <span className="font-medium text-foreground">Kivo</span>
         <Search className="ml-auto size-3.5 text-mute" />
-        <span className="grid size-6 place-items-center rounded-full border border-white/[0.06] bg-pill">
-          <Plus className="size-3.5 text-strong" />
+        <span className="grid size-6 place-items-center rounded-full border border-white/[0.06] bg-surface">
+          <Plus className="size-3.5 text-foreground" />
         </span>
       </div>
 
@@ -169,12 +169,12 @@ function SessionPanel() {
   return (
     <section className="min-w-0 bg-panel">
       <header className="flex h-12 items-center gap-2.5 border-b border-white/[0.06] px-4 sm:px-6">
-        <span className="size-1.5 shrink-0 rounded-full bg-mint" />
+        <span className="size-1.5 shrink-0 rounded-full bg-foreground" />
         <p className="truncate text-[13px] font-medium text-foreground">
           Fix the failing currency test
         </p>
         <Pill className="ml-auto">
-          <span className="size-1.5 rounded-full bg-mint" />
+          <span className="size-1.5 rounded-full bg-foreground" />
           claude-sonnet-5-5
         </Pill>
       </header>
@@ -192,7 +192,7 @@ function SessionPanel() {
 
         <div className="seq mt-5" style={at(2)}>
           <p>
-            <span className="text-strong">Changed 1 file</span>{" "}
+            <span className="text-foreground">Changed 1 file</span>{" "}
             <span className="text-add">+3</span> <span className="text-del">−2</span>
           </p>
           <p className="text-mute">src/currency.ts</p>
@@ -215,12 +215,12 @@ function SessionPanel() {
         <p className="seq mt-2 pl-[2ch] text-add" style={at(4.8)}>
           ✓ 12 tests passed
         </p>
-        <p className="seq mt-5 max-w-[60ch] text-strong" style={at(5.2)}>
+        <p className="seq mt-5 max-w-[60ch] text-foreground" style={at(5.2)}>
           Fixed rounding in convert(): amounts were rounded before applying the exchange rate.
           Rounding now happens once, after conversion.
         </p>
         <p className="seq mt-5 flex gap-[1ch]" style={at(5.8)}>
-          <span className="font-bold text-mint">❯</span>
+          <span className="font-bold text-foreground">❯</span>
           <span className="h-[1.15em] w-[0.6em] translate-y-[0.3em] bg-foreground" />
         </p>
       </div>
@@ -234,8 +234,8 @@ function DiffPanel() {
   return (
     <section className="hidden min-w-0 border-l border-white/[0.06] bg-panel lg:block">
       <header className="flex h-12 items-center gap-1.5 border-b border-white/[0.06] px-3 text-[12px]">
-        <span className="flex h-7 items-center gap-2 rounded-lg bg-pill px-2.5 text-foreground">
-          <FileCode className="size-3.5 text-mint" />
+        <span className="flex h-7 items-center gap-2 rounded-lg bg-surface px-2.5 text-foreground">
+          <FileCode className="size-3.5 text-foreground" />
           Diff
           <Stat />
         </span>
@@ -260,7 +260,7 @@ function DiffPanel() {
             12 tests passed
           </Pill>
           <Pill>
-            <CircleCheck className="size-3 text-mint" />
+            <CircleCheck className="size-3 text-foreground" />
             Approved
           </Pill>
           <Pill>
@@ -269,9 +269,9 @@ function DiffPanel() {
           </Pill>
         </div>
 
-        <div className="mt-5 overflow-hidden rounded-xl border border-white/[0.06] bg-graphite">
+        <div className="mt-5 overflow-hidden rounded-xl border border-white/[0.06] bg-panel">
           <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3.5 font-mono text-[11px]">
-            <span className="text-strong">src/currency.ts</span>
+            <span className="text-foreground">src/currency.ts</span>
             <Stat />
           </div>
           <div className="overflow-hidden font-mono text-[11px] leading-[22px]">
@@ -279,9 +279,9 @@ function DiffPanel() {
           </div>
         </div>
 
-        <div className="mt-3 overflow-hidden rounded-xl border border-white/[0.06] bg-graphite font-mono text-[11px] leading-[22px]">
+        <div className="mt-3 overflow-hidden rounded-xl border border-white/[0.06] bg-panel font-mono text-[11px] leading-[22px]">
           <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3.5">
-            <span className="text-strong">bun test</span>
+            <span className="text-foreground">bun test</span>
             <span className="text-add">12 passed</span>
           </div>
           <div className="px-3.5 py-2">
@@ -301,13 +301,9 @@ function DiffPanel() {
 export function HeroSession() {
   return (
     <div className="relative">
-      <div
-        aria-hidden="true"
-        className="hero-glow pointer-events-none absolute inset-x-0 -top-28 -z-10 h-[80%] sm:-inset-x-6"
-      />
       <Visual
         label="The Kivo app: a sidebar of recent sessions, a session where Kivo reads two files, proposes a change to src/currency.ts and waits for approval, then runs the tests and reports that 12 tests passed, and a panel with the diff."
-        className="relative rounded-[18px] border border-white/[0.08] bg-graphite sm:rounded-[22px]"
+        className="relative rounded-[18px] border border-white/[0.08] bg-panel sm:rounded-[22px]"
       >
         <div className="frame-light absolute inset-x-10 top-0 h-px sm:inset-x-24" />
         <MenuBar />
