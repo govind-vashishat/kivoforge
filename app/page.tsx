@@ -60,7 +60,6 @@ export default function Home() {
 
         <FeatureSection
           id="features"
-          label="features"
           title="How Kivo works"
           description="It reads your code, edits files and runs commands, then uses the results to decide what to do next."
         >
@@ -69,7 +68,6 @@ export default function Home() {
 
         <FeatureSection
           id="models"
-          label="models"
           title="Use any model"
           description="OpenAI, Anthropic or DeepSeek. Switch with /model and the conversation carries over, even across providers."
         >
@@ -78,7 +76,6 @@ export default function Home() {
 
         <FeatureSection
           id="evals"
-          label="evals"
           title="Measured with evals"
           description="Six small projects with known bugs, each with a test that checks the fix, run five times on every model."
         >

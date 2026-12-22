@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 
 function Card({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="relative w-[248px]">
-      <div className="absolute inset-x-6 -top-4 h-full rounded-xl border border-border bg-surface/40" />
-      <div className="absolute inset-x-3 -top-2 h-full rounded-xl border border-border bg-surface/70" />
+    <div className="relative w-[236px]">
+      <div className="absolute inset-x-6 -top-4 h-full rounded-xl border border-border bg-panel" />
+      <div className="absolute inset-x-3 -top-2 h-full rounded-xl border border-border bg-surface/60" />
       <div className="relative rounded-xl border border-border bg-surface shadow-2xl shadow-black/60">
         <div className="flex h-9 items-center gap-2 border-b border-border px-3.5 text-foreground">
           {title}
@@ -103,7 +103,7 @@ const features = [
       <Card
         title={
           <>
-            <FileText className="size-3.5 text-foreground" />
+            <FileText className="size-3.5 text-mute" />
             AGENTS.md
           </>
         }
@@ -127,7 +127,7 @@ export function Features() {
         >
           <div
             aria-hidden="true"
-            className="flex h-60 items-start justify-center overflow-hidden px-6 pt-14 font-mono text-[11px] leading-5 whitespace-nowrap select-none [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:h-64"
+            className="flex h-56 items-start justify-center overflow-hidden px-6 pt-12 font-mono text-[11px] leading-5 whitespace-nowrap select-none [mask-image:radial-gradient(ellipse_100%_100%_at_50%_0%,#000_55%,transparent_92%)] sm:h-64"
           >
             {feature.visual}
           </div>
