@@ -7,10 +7,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-strong",
-        brand: "bg-mint text-background hover:bg-mint-hover",
+        default: "bg-button text-background hover:bg-button-hover",
         outline:
-          "border-border bg-surface text-foreground hover:bg-border aria-expanded:bg-border",
+          "border-border bg-button-dark text-foreground hover:bg-raised aria-expanded:bg-raised",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

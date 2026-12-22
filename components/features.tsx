@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 
 function Card({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="relative w-[248px]">
-      <div className="absolute inset-x-6 -top-4 h-full rounded-xl border border-border bg-surface/40" />
-      <div className="absolute inset-x-3 -top-2 h-full rounded-xl border border-border bg-surface/70" />
+    <div className="relative w-[236px]">
+      <div className="absolute inset-x-6 -top-4 h-full rounded-xl border border-border bg-panel" />
+      <div className="absolute inset-x-3 -top-2 h-full rounded-xl border border-border bg-surface/60" />
       <div className="relative rounded-xl border border-border bg-surface shadow-2xl shadow-black/60">
-        <div className="flex h-9 items-center gap-2 border-b border-border px-3.5 text-strong">
+        <div className="flex h-9 items-center gap-2 border-b border-border px-3.5 text-foreground">
           {title}
         </div>
         <div className="flex flex-col gap-0.5 px-3.5 py-3">{children}</div>
@@ -25,7 +25,7 @@ function DiffRow({ type, line, code }: { type: "add" | "del"; line: number; code
       <span className={cn("w-[3ch] text-center", add ? "text-add" : "text-del")}>
         {add ? "+" : "−"}
       </span>
-      <span className="text-strong">{code}</span>
+      <span className="text-foreground">{code}</span>
     </p>
   );
 }
@@ -43,7 +43,7 @@ function AgentsLine({ children }: { children: string }) {
   return (
     <p>
       <span className="text-faint">- </span>
-      <span className="text-strong">{children}</span>
+      <span className="text-foreground">{children}</span>
     </p>
   );
 }
@@ -103,7 +103,7 @@ const features = [
       <Card
         title={
           <>
-            <FileText className="size-3.5 text-mint" />
+            <FileText className="size-3.5 text-mute" />
             AGENTS.md
           </>
         }
@@ -127,7 +127,7 @@ export function Features() {
         >
           <div
             aria-hidden="true"
-            className="flex h-60 items-start justify-center overflow-hidden px-6 pt-14 font-mono text-[11px] leading-5 whitespace-nowrap select-none [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] sm:h-64"
+            className="flex h-56 items-start justify-center overflow-hidden px-6 pt-12 font-mono text-[11px] leading-5 whitespace-nowrap select-none [mask-image:radial-gradient(ellipse_100%_100%_at_50%_0%,#000_55%,transparent_92%)] sm:h-64"
           >
             {feature.visual}
           </div>

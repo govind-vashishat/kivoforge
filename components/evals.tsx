@@ -22,7 +22,7 @@ function ModelName({ model }: { model: string }) {
 export function Evals() {
   return (
     <div className="min-w-0">
-      <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
+      <div className="overflow-x-auto rounded-2xl border border-border bg-panel">
         <table className="w-full text-sm">
           <caption className="sr-only">
             Eval results across models: sandboxes passed, steps and cost
@@ -45,7 +45,7 @@ export function Evals() {
                   <ModelName model={row.model} />
                 </th>
                 <td className={cn(cell, num, "text-add")}>{row.passed}</td>
-                <td className={cn(cell, num, "text-strong")}>{row.steps}</td>
+                <td className={cn(cell, num, "text-mute")}>{row.steps}</td>
                 <td className={cn(cell, num, "text-foreground")}>{row.cost}</td>
               </tr>
             ))}

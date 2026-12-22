@@ -6,5 +6,5 @@ export const site = {
   license: `${repo}/blob/main/LICENSE`,
   npm: "https://www.npmjs.com/package/kivocodes",
   install: "npm i -g kivocodes",
-  version: "0.3.2",
+  version: "0.3.3",
 } as const;

@@ -1,4 +1,4 @@
-import { CopyInstall } from "@/components/copy-install";
+import { InstallButton } from "@/components/copy-install";
 import { Container, FeatureSection, GitHubButton } from "@/components/layout";
 import { Evals } from "@/components/evals";
 import { Features } from "@/components/features";
@@ -22,35 +22,34 @@ const footerLinks = [
 export default function Home() {
   return (
     <div className="relative isolate flex min-h-full flex-col">
+      <div aria-hidden="true" className="hero-backdrop absolute inset-x-0 top-0 -z-10 h-[1160px]" />
       <SiteNav />
 
       <main id="top">
-        <section aria-labelledby="hero-title" className="pt-20 pb-16 sm:pt-28 sm:pb-24">
+        <section aria-labelledby="hero-title" className="pt-24 sm:pt-32">
           <Container className="flex flex-col items-center text-center">
             <h1
               id="hero-title"
               style={at(0)}
-              className="fade-in max-w-[14ch] text-[2.5rem] leading-[1.02] font-medium tracking-[-0.045em] text-balance text-foreground sm:text-[3.5rem] lg:text-[4.5rem]"
+              className="fade-in max-w-[20ch] text-[2.5rem] lg:max-w-none leading-[1.06] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-[3.5rem] lg:text-[4.25rem]"
             >
-              The open-source coding agent for your terminal
+              Introducing Kivo
+              <span className="block text-mute">A coding agent for your terminal.</span>
             </h1>
             <p
-              style={at(0.16)}
-              className="fade-in mt-7 max-w-[44ch] text-lg leading-relaxed text-balance sm:text-xl"
+              style={at(0.12)}
+              className="fade-in mt-7 max-w-[46ch] text-lg leading-relaxed text-balance text-mute"
             >
-              Describe a task, and Kivo reads your code, edits files, and runs
-              your tests until it&apos;s done.
+              Describe a task. Kivo reads your code, edits files and runs your tests until
+              it&apos;s done.
             </p>
-            <div style={at(0.24)} className="fade-in mt-10 flex flex-col items-center gap-5">
-              <CopyInstall />
+            <div style={at(0.24)} className="fade-in mt-10 flex flex-wrap justify-center gap-3">
+              <InstallButton />
               <GitHubButton />
-              <p className="text-sm text-faint">
-                Needs an API key for OpenAI, Anthropic or DeepSeek.
-              </p>
             </div>
           </Container>
-          <Container>
-            <div className="fade-in mt-12 sm:mt-14" style={at(0.36)}>
+          <Container className="max-w-[1320px]">
+            <div className="fade-in mt-16 sm:mt-20" style={at(0.36)}>
               <HeroSession />
             </div>
           </Container>
@@ -58,7 +57,6 @@ export default function Home() {
 
         <FeatureSection
           id="features"
-          label="features"
           title="How Kivo works"
           description="It reads your code, edits files and runs commands, then uses the results to decide what to do next."
         >
@@ -67,7 +65,6 @@ export default function Home() {
 
         <FeatureSection
           id="models"
-          label="models"
           title="Use any model"
           description="OpenAI, Anthropic or DeepSeek. Switch with /model and the conversation carries over, even across providers."
         >
@@ -76,34 +73,36 @@ export default function Home() {
 
         <FeatureSection
           id="evals"
-          label="evals"
           title="Measured with evals"
           description="Six small projects with known bugs, each with a test that checks the fix, run five times on every model."
         >
           <Evals />
         </FeatureSection>
 
-        <section id="install" aria-labelledby="install-title" className="py-24 sm:py-36">
+        <section id="install" aria-labelledby="install-title" className="py-24 sm:py-32">
           <Container data-reveal className="flex flex-col items-center text-center">
             <h2
               id="install-title"
-              className="max-w-[16ch] text-4xl leading-[1.05] font-medium tracking-[-0.04em] text-balance text-foreground sm:text-5xl lg:text-[3.5rem]"
+              className="text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-balance text-foreground sm:text-5xl"
             >
-              Try Kivo in your next project
+              Try Kivo
+              <span className="block text-mute">in your next project.</span>
             </h2>
-            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-balance">
+            <p className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-balance text-mute">
               Install it with npm, set an API key for OpenAI, Anthropic or DeepSeek, and run{" "}
               <code className="font-mono text-[0.9em] text-foreground">kivo</code> in your project
               folder.
             </p>
-            <CopyInstall className="mt-10" />
-            <GitHubButton className="mt-5" />
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <InstallButton />
+              <GitHubButton />
+            </div>
           </Container>
         </section>
       </main>
 
       <footer className="mt-auto border-t border-border">
-        <Container className="flex flex-col gap-4 py-8 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-4 py-7 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <Logo size={16} />
             <span className="text-mute">Kivo</span>

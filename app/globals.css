@@ -9,21 +9,18 @@
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-geist-sans);
 
-  /* Kivo terminal palette (kivo/src/cli/ui/theme.ts) */
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-border: var(--line);
   --color-foreground: var(--foreground);
-  --color-strong: var(--strong);
   --color-mute: var(--mute);
   --color-faint: var(--faint);
   --color-key: var(--key);
-  --color-graphite: var(--graphite);
   --color-panel: var(--panel);
-  --color-pill: var(--pill);
-  --color-mint: var(--mint);
-  --color-mint-dim: var(--mint-dim);
-  --color-mint-hover: var(--mint-hover);
+  --color-raised: var(--raised);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
+  --color-button-dark: var(--button-dark);
   --color-add: var(--add);
   --color-del: var(--del);
   --color-add-bg: var(--add-bg);
@@ -58,20 +55,18 @@
 :root {
   color-scheme: dark;
 
-  --background: #0a0a0a;
-  --surface: #151515;
-  --line: #232323;
-  --foreground: #f4f4f3;
-  --strong: #d4d4d2;
-  --mute: #a3a3a0;
-  --faint: #6b6b69;
-  --key: #262626;
-  --graphite: #0d0e0f;
+  --background: #08090a;
   --panel: #0f1011;
-  --pill: #151516;
-  --mint: #4fe3b0;
-  --mint-dim: #2a8f72;
-  --mint-hover: #6febc0;
+  --surface: #151617;
+  --raised: #1a1b1c;
+  --line: #1b1c1d;
+  --foreground: #f7f8f8;
+  --mute: #8b8f97;
+  --faint: #53565b;
+  --key: #1a1b1c;
+  --button: #e5e5e6;
+  --button-hover: #f7f8f8;
+  --button-dark: #161717;
   --add: #4cb782;
   --del: #eb5757;
   --add-bg: #16241f;
@@ -92,7 +87,7 @@
   --destructive: var(--del);
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--mint);
+  --ring: var(--mute);
   --radius: 0.75rem;
 }
 
@@ -109,7 +104,7 @@
     @apply bg-background text-mute;
   }
   ::selection {
-    background: var(--mint-dim);
+    background: #2c2e33;
     color: var(--foreground);
   }
   a,
@@ -125,28 +120,25 @@
     mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
   }
 
-  .hero-glow {
-    background: radial-gradient(
-      ellipse 45% 40% at 50% 40%,
-      rgb(79 227 176 / 0.07),
-      rgb(31 156 120 / 0.03) 55%,
-      transparent 75%
-    );
+  .hero-backdrop {
+    background:
+      radial-gradient(ellipse 70% 55% at 0% 0%, #131416, #111214 30%, transparent 65%),
+      radial-gradient(ellipse 45% 75% at 100% 10%, #121315, transparent 70%),
+      radial-gradient(ellipse 110% 70% at 90% 80%, transparent 42%, #0f1012 56%, transparent 72%),
+      radial-gradient(ellipse 120% 75% at 10% 95%, transparent 48%, #0e0f11 60%, transparent 74%),
+      linear-gradient(#0b0c0e, #08090a);
+    -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+    mask-image: linear-gradient(to bottom, #000 65%, transparent);
   }
 
   .frame-light {
     background: linear-gradient(
       to right,
       transparent,
-      rgb(79 227 176 / 0.35) 30%,
-      rgb(31 156 120 / 0.35) 70%,
+      rgb(247 248 248 / 0.16) 30%,
+      rgb(247 248 248 / 0.16) 70%,
       transparent
     );
-  }
-
-  .dot-grid {
-    background-image: radial-gradient(var(--line) 1px, transparent 1px);
-    background-size: 18px 18px;
   }
 }
 
@@ -163,10 +155,10 @@
 @keyframes seq-dot {
   0%,
   99.9% {
-    background-color: var(--mint-dim);
+    background-color: var(--faint);
   }
   100% {
-    background-color: var(--mint);
+    background-color: var(--foreground);
   }
 }
 @keyframes fade-up {
