@@ -57,6 +57,8 @@
 
   --background: #08090a;
   --panel: #0f1011;
+  --card-top: #121317;
+  --card-bottom: #0a0b0d;
   --surface: #151617;
   --raised: #1a1b1c;
   --line: #1b1c1d;
@@ -129,6 +131,10 @@
       linear-gradient(#0b0c0e, #08090a);
     -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
     mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  }
+
+  .card-shade {
+    background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
   }
 
   .frame-glow {

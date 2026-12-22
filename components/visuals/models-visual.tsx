@@ -51,7 +51,7 @@ export function ModelsVisual() {
           </p>
         </div>
 
-        <div className="border-t border-border bg-panel font-mono text-xs leading-6 sm:text-[13px] lg:border-t-0 lg:border-l">
+        <div className="card-shade border-t border-border font-mono text-xs leading-6 sm:text-[13px] lg:border-t-0 lg:border-l">
           <p className="border-b border-border px-5 py-3.5">
             <span className="font-bold text-foreground">Pick a model</span>
             <span className="hidden text-faint sm:inline">
