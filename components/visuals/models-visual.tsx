@@ -3,10 +3,11 @@ import { Visual } from "@/components/visuals/primitives";
 import { cn } from "@/lib/utils";
 
 const providers = [
-  { id: "openai", name: "OpenAI", tilt: "-rotate-6" },
-  { id: "anthropic", name: "Anthropic", tilt: "rotate-3" },
-  { id: "deepseek", name: "DeepSeek", tilt: "-rotate-2" },
+  { id: "openai", name: "OpenAI" },
+  { id: "anthropic", name: "Anthropic" },
+  { id: "deepseek", name: "DeepSeek" },
 ];
+const focused = "anthropic";
 
 // Context windows and prices per million tokens, from models.dev (December 2026).
 const models = [
@@ -17,8 +18,7 @@ const models = [
 ];
 const selected = 1;
 
-const card = "rounded-2xl border border-border bg-surface";
-const tile = "flex shrink-0 items-center justify-center rounded-[20px] border border-border bg-surface";
+const tile = "flex size-16 shrink-0 items-center justify-center rounded-2xl border border-border sm:size-[72px]";
 const cols =
   "grid grid-cols-[minmax(0,1fr)_6ch_7ch] items-center gap-x-4 px-5 sm:grid-cols-[minmax(0,1fr)_7ch_7ch_8ch] sm:gap-x-6";
 
@@ -26,44 +26,39 @@ export function ModelsVisual() {
   return (
     <Visual
       fade={false}
-      label="A dotted panel with tilted tiles showing the OpenAI, Anthropic and DeepSeek logos and a faint tile saying more are coming, next to the /model picker card, listing four models with their context window and input and output price per million tokens."
-      className="dot-grid relative rounded-[24px] border border-border bg-background p-4 sm:p-8 lg:h-[440px] lg:p-0"
+      label="The OpenAI, Anthropic and DeepSeek logos, with Anthropic in focus and a faint tile saying more are coming, next to the /model picker listing four models with their context window and input and output price per million tokens."
+      className="overflow-hidden rounded-2xl border border-border"
     >
-      <div className="flex flex-col gap-4 sm:gap-6 lg:block">
-        <ul className="flex items-center pl-1 lg:absolute lg:bottom-14 lg:left-[6%] lg:z-20">
-          {providers.map((provider) => (
-            <li
-              key={provider.id}
-              className={cn(tile, "-mr-2.5 size-16 sm:size-[76px]", provider.tilt)}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
-              <img
-                src={`/providers/${provider.id}.png`}
-                alt={provider.name}
-                width={36}
-                height={36}
-                className="size-8 sm:size-9"
-              />
-            </li>
-          ))}
-          <li
-            className={cn(
-              tile,
-              "ml-1 h-16 rotate-2 gap-1.5 border-dashed px-4 text-sm text-faint sm:h-[76px] sm:px-5",
-            )}
-          >
-            <Plus className="size-4" />
+      <div className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="flex flex-col items-center justify-center gap-6 px-6 py-12 lg:py-0">
+          <ul className="flex items-center gap-3">
+            {providers.map((provider) => {
+              const active = provider.id === focused;
+              return (
+                <li
+                  key={provider.id}
+                  className={cn(tile, active ? "bg-raised shadow-2xl shadow-black/60" : "bg-panel")}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
+                  <img
+                    src={`/providers/${provider.id}.png`}
+                    alt={provider.name}
+                    width={32}
+                    height={32}
+                    className={cn("size-8 grayscale", active ? "brightness-150" : "opacity-30")}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+          <p className="flex h-9 items-center gap-1.5 rounded-full border border-dashed border-border px-4 text-sm text-faint">
+            <Plus className="size-3.5" />
             More coming
-          </li>
-        </ul>
+          </p>
+        </div>
 
-        <div
-          className={cn(
-            card,
-            "overflow-hidden font-mono text-xs leading-6 sm:text-[13px] lg:absolute lg:top-12 lg:right-[5%] lg:z-10 lg:w-[55%]",
-          )}
-        >
-          <p className="flex items-center gap-[1ch] border-b border-border px-5 py-3">
+        <div className="border-t border-border bg-panel font-mono text-xs leading-6 sm:text-[13px] lg:border-t-0 lg:border-l">
+          <p className="flex items-center gap-[1ch] border-b border-border px-5 py-3.5">
             <span className="text-foreground">❯</span>
             <span className="text-foreground">/model</span>
             <span className="h-[1.15em] w-[0.6em] bg-mute" />
@@ -78,7 +73,7 @@ export function ModelsVisual() {
             {models.map((model, i) => (
               <li
                 key={model.name}
-                className={cn(cols, "py-1.5", i === selected ? "bg-border text-foreground" : "text-mute")}
+                className={cn(cols, "py-1.5", i === selected ? "bg-raised text-foreground" : "text-mute")}
               >
                 <span className="truncate">{model.name}</span>
                 <span className="hidden text-right sm:block">{model.context}</span>
@@ -87,7 +82,7 @@ export function ModelsVisual() {
               </li>
             ))}
           </ul>
-          <p className="border-t border-border px-5 py-3 text-faint">
+          <p className="border-t border-border px-5 py-3.5 text-faint">
             ↑↓ move · enter switch · esc cancel
           </p>
         </div>
