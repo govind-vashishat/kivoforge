@@ -22,7 +22,7 @@ function ModelName({ model }: { model: string }) {
 export function Evals() {
   return (
     <div className="min-w-0">
-      <div className="overflow-x-auto rounded-2xl border border-border bg-panel">
+      <div className="overflow-x-auto card-shade rounded-2xl border border-border">
         <table className="w-full text-sm">
           <caption className="sr-only">
             Eval results across models: sandboxes passed, steps and cost
