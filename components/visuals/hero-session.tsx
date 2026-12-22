@@ -1,5 +1,4 @@
 import {
-  BatteryFull,
   Check,
   CircleCheck,
   CircleDot,
@@ -11,7 +10,6 @@ import {
   Plus,
   Search,
   SquareTerminal,
-  Wifi,
 } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { UnifiedDiff, type DiffLine } from "@/components/visuals/code";
@@ -61,36 +59,12 @@ function Pill({ className, children }: { className?: string; children: React.Rea
   return (
     <span
       className={cn(
-        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-white/[0.06] bg-surface px-2.5 font-sans text-[11px] whitespace-nowrap text-foreground",
+        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-border bg-raised px-2.5 font-sans text-[11px] whitespace-nowrap text-foreground",
         className,
       )}
     >
       {children}
     </span>
-  );
-}
-
-const menus = ["File", "Edit", "View", "Window", "Help"];
-
-function MenuBar() {
-  return (
-    <div className="flex h-7 items-center justify-between border-b border-white/[0.06] px-3 text-[11px] text-foreground sm:h-8 sm:px-4 sm:text-[13px]">
-      <div className="flex items-center gap-3 sm:gap-5">
-        <span className="font-semibold">Kivo</span>
-        {menus.map((menu, i) => (
-          <span key={menu} className={cn("text-foreground", i > 1 && "hidden sm:inline")}>
-            {menu}
-          </span>
-        ))}
-      </div>
-      <div className="flex items-center gap-2.5 text-foreground sm:gap-4">
-        <Wifi className="size-3 sm:size-3.5" />
-        <BatteryFull className="size-3.5 sm:size-4" />
-        <span>
-          <span className="hidden sm:inline">Wed 17 Dec </span>9:41
-        </span>
-      </div>
-    </div>
   );
 }
 
@@ -132,12 +106,12 @@ function SideItem({
 
 function Sidebar() {
   return (
-    <aside className="hidden border-r border-white/[0.06] bg-panel px-3 text-[13px] xl:block">
+    <aside className="hidden px-1.5 text-[13px] xl:block">
       <div className="flex h-12 items-center gap-2.5 px-2.5">
         <Logo size={16} />
         <span className="font-medium text-foreground">Kivo</span>
         <Search className="ml-auto size-3.5 text-mute" />
-        <span className="grid size-6 place-items-center rounded-full border border-white/[0.06] bg-surface">
+        <span className="grid size-6 place-items-center rounded-full border border-border bg-raised">
           <Plus className="size-3.5 text-foreground" />
         </span>
       </div>
@@ -167,8 +141,8 @@ function Sidebar() {
 
 function SessionPanel() {
   return (
-    <section className="min-w-0 bg-panel">
-      <header className="flex h-12 items-center gap-2.5 border-b border-white/[0.06] px-4 sm:px-6">
+    <section className="min-w-0 rounded-[14px] border border-border bg-surface">
+      <header className="flex h-12 items-center gap-2.5 border-b border-border px-4 sm:px-6">
         <span className="size-1.5 shrink-0 rounded-full bg-foreground" />
         <p className="truncate text-[13px] font-medium text-foreground">
           Fix the failing currency test
@@ -232,9 +206,9 @@ const tests = ["src/currency.test.ts", "src/invoice.test.ts", "src/rates.test.ts
 
 function DiffPanel() {
   return (
-    <section className="hidden min-w-0 border-l border-white/[0.06] bg-panel lg:block">
-      <header className="flex h-12 items-center gap-1.5 border-b border-white/[0.06] px-3 text-[12px]">
-        <span className="flex h-7 items-center gap-2 rounded-lg bg-surface px-2.5 text-foreground">
+    <section className="hidden min-w-0 rounded-[14px] border border-border bg-surface lg:block">
+      <header className="flex h-12 items-center gap-1.5 border-b border-border px-3 text-[12px]">
+        <span className="flex h-7 items-center gap-2 rounded-lg bg-raised px-2.5 text-foreground">
           <FileCode className="size-3.5 text-foreground" />
           Diff
           <Stat />
@@ -269,8 +243,8 @@ function DiffPanel() {
           </Pill>
         </div>
 
-        <div className="mt-5 overflow-hidden rounded-xl border border-white/[0.06] bg-panel">
-          <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3.5 font-mono text-[11px]">
+        <div className="mt-5 overflow-hidden rounded-xl border border-border bg-raised">
+          <div className="flex h-9 items-center justify-between border-b border-border px-3.5 font-mono text-[11px]">
             <span className="text-foreground">src/currency.ts</span>
             <Stat />
           </div>
@@ -279,8 +253,8 @@ function DiffPanel() {
           </div>
         </div>
 
-        <div className="mt-3 overflow-hidden rounded-xl border border-white/[0.06] bg-panel font-mono text-[11px] leading-[22px]">
-          <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3.5">
+        <div className="mt-3 overflow-hidden rounded-xl border border-border bg-raised font-mono text-[11px] leading-[22px]">
+          <div className="flex h-9 items-center justify-between border-b border-border px-3.5">
             <span className="text-foreground">bun test</span>
             <span className="text-add">12 passed</span>
           </div>
@@ -303,11 +277,10 @@ export function HeroSession() {
     <div className="relative">
       <Visual
         label="The Kivo app: a sidebar of recent sessions, a session where Kivo reads two files, proposes a change to src/currency.ts and waits for approval, then runs the tests and reports that 12 tests passed, and a panel with the diff."
-        className="relative rounded-[18px] border border-white/[0.08] bg-panel sm:rounded-[22px]"
+        className="relative rounded-[18px] border border-border bg-panel p-1.5 sm:rounded-[22px] sm:p-2"
       >
         <div className="frame-light absolute inset-x-10 top-0 h-px sm:inset-x-24" />
-        <MenuBar />
-        <div className="grid lg:grid-cols-2 xl:grid-cols-[232px_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid gap-2 lg:grid-cols-2 xl:grid-cols-[232px_minmax(0,1fr)_minmax(0,1fr)]">
           <Sidebar />
           <SessionPanel />
           <DiffPanel />

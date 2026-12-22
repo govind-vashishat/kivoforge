@@ -129,6 +129,16 @@
     mask-image: linear-gradient(to bottom, #000 60%, transparent);
   }
 
+  .frame-light {
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(247 248 248 / 0.16) 30%,
+      rgb(247 248 248 / 0.16) 70%,
+      transparent
+    );
+  }
+
   .dot-grid {
     background-image: radial-gradient(var(--line) 1px, transparent 1px);
     background-size: 18px 18px;
