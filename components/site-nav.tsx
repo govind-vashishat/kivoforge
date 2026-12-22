@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Container } from "@/components/layout";
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,8 +15,22 @@ const links = [
 ];
 
 export function SiteNav() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b transition-colors duration-300",
+        scrolled ? "border-border/60 bg-background/80 backdrop-blur-md" : "border-transparent",
+      )}
+    >
       <Container className="flex h-16 items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Kivo, home">
           <Logo size={24} />

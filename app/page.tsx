@@ -22,11 +22,11 @@ const footerLinks = [
 export default function Home() {
   return (
     <div className="relative isolate flex min-h-full flex-col">
+      <div aria-hidden="true" className="hero-backdrop absolute inset-x-0 top-0 -z-10 h-[1160px]" />
       <SiteNav />
 
       <main id="top">
-        <section aria-labelledby="hero-title" className="relative isolate pt-24 sm:pt-32">
-          <div aria-hidden="true" className="hero-backdrop absolute inset-x-0 top-0 -z-10 h-[1100px]" />
+        <section aria-labelledby="hero-title" className="pt-24 sm:pt-32">
           <Container className="flex flex-col items-center text-center">
             <h1
               id="hero-title"
